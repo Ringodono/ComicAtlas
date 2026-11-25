@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comic &amp; Animation Club</title>
+  <meta name="description" content="A club for anime, manga, manhwa, manhua, comics and books. Workshops, events, prizes and more!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet"></noscript>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,2 61,35 98,35 68,57 79,92 50,71 21,92 32,57 2,35 39,35' fill='%23ffd60a' stroke='%23111' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-comic">
+    <div class="loader-burst"><span>POW!</span></div>
+    <p>Loading issue #1…</p>
+  </div>
+</div>
+
+<script>setTimeout(function () { var l = document.getElementById("loader"); if (l) l.classList.add("done"); }, 4000);</script>
+
+<!-- Ambient pop-art background (low opacity, non-interactive) -->
+<div id="bg" aria-hidden="true">
+  <div class="bg-dots"></div>
+  <div class="bg-rays"></div>
+  <svg class="float f1" viewBox="0 0 100 100"><polygon points="50,2 61,35 98,35 68,57 79,92 50,71 21,92 32,57 2,35 39,35"/></svg>
+  <svg class="float f2" viewBox="0 0 120 100"><path d="M10 10h100a8 8 0 0 1 8 8v46a8 8 0 0 1-8 8H60l-22 24V72H10a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z"/></svg>
+  <svg class="float f3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg>
+  <svg class="float f4" viewBox="0 0 100 100"><path d="M50 5l12 28 30 4-22 21 6 30-26-15-26 15 6-30L8 37l30-4z"/></svg>
+  <svg class="float f5" viewBox="0 0 120 100"><path d="M10 10h100a8 8 0 0 1 8 8v46a8 8 0 0 1-8 8H82V96L58 72H10a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z"/></svg>
+  <svg class="float f6" viewBox="0 0 100 100"><path d="M50 4c10 20 40 20 46 46-26 6-26 36-46 46-10-20-40-20-46-46 26-6 26-36 46-46z"/></svg>
+</div>
+<header id="top-bar">
+  <a href="#home" class="logo" aria-label="Home">
+    <span class="logo-mark">★</span>
+    <span class="logo-text">COMIC<small>&amp; ANIMATION CLUB</small></span>
+  </a>
+  <nav id="nav" aria-label="Main">
+    <a href="#about" data-i18n="nav_about">About</a>
+    <a href="#members" data-i18n="nav_members">Members</a>
+    <a href="#events" data-i18n="nav_events">Events</a>
+    <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+    <a href="#reading" data-i18n="nav_reading">Reading List</a>
+    <a href="#prizes" data-i18n="nav_prizes">Prizes</a>
+    <a href="#join" data-i18n="nav_join">Join</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+  </nav>
+  <div class="bar-actions">
+    <button id="acct-btn" class="lang-btn" aria-haspopup="dialog" hidden>Log in</button>
+    <button id="lang-btn" class="lang-btn" aria-label="Switch language">TR</button>
+    <button id="burger" class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div id="auth-pop" role="dialog" aria-label="Account" hidden>
+  <button type="button" class="pop-x" id="auth-close" aria-label="Close">✕</button>
+    <div id="auth-box" hidden>
+      <div class="auth-tabs">
+        <button type="button" id="tab-in" class="chip on" data-i18n="auth_login">Log in</button>
+        <button type="button" id="tab-up" class="chip" data-i18n="auth_signup">Sign up</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <div id="a-name-row"><label for="a-name" data-i18n="auth_name">Display name</label><input id="a-name" maxlength="30" autocomplete="nickname"></div>
+        <label for="a-email" data-i18n="f_email">Email</label><input id="a-email" type="email" autocomplete="email">
+        <label for="a-pass" data-i18n="auth_pass">Password</label><input id="a-pass" type="password" minlength="8" autocomplete="current-password">
+        <button type="submit" id="auth-submit" class="btn btn-yellow" data-i18n="auth_login">Log in</button>
+      </form>
+    </div>
+    <p id="user-box" class="user-box" hidden><span id="u-hi"></span> <button type="button" id="logout-btn" class="linklike" data-i18n="auth_logout">Log out</button></p>
+  <p id="auth-msg" class="wallet-msg" role="status"></p>
+</div>
+
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <p class="kicker pop-in" data-i18n="hero_kicker">★ Issue #1 — Now recruiting ★</p>
+      <h1 class="hero-title">
+        <span class="line l1" data-i18n="hero_l1">COMICS</span>
+        <span class="line l2" data-i18n="hero_l2">ANIME</span>
+        <span class="line l3" data-i18n="hero_l3">&amp; MORE!</span>
+      </h1>
+      <p class="hero-sub" data-i18n="hero_sub">The school club for anime, manga, manhwa, manhua, comics and books. Workshops, events, and prizes you actually want.</p>
+      <div class="hero-cta">
+        <a href="#join" class="btn btn-red" data-i18n="hero_cta1">Join the club!</a>
+        <a href="#events" class="btn btn-blue" data-i18n="hero_cta2">See events</a>
+      </div>
+    </div>
+
+    <div class="hero-panels" aria-hidden="true">
+      <div class="panel p1 tilt"><img src="images/rocket-top.jpg" alt="" loading="eager"><span class="sfx">KA-POW!</span></div>
+      <div class="panel p2 tilt"><img src="images/series/kimetsu-no-yaiba-banner.jpg" alt=""><div class="bubble">Let's read!</div></div>
+      <div class="panel p3 tilt"><img src="images/series/jujutsu-kaisen-banner.jpg" alt=""><span class="sfx sm">ZOOM</span></div>
+      <div class="panel p4 tilt"><img src="images/series/na-honjaman-level-up-banner.jpg" alt=""><div class="burst">NEW!</div></div>
+    </div>
+    <a href="#about" class="scroll-hint" aria-label="Scroll down">▼</a>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>ANIME ★ MANGA ★ MANHWA ★ MANHUA ★ COMICS ★ BOOKS ★ WORKSHOPS ★ PRIZES ★ ANIME ★ MANGA ★ MANHWA ★ MANHUA ★ COMICS ★ BOOKS ★ WORKSHOPS ★ PRIZES ★ </span>
+      <span>ANIME ★ MANGA ★ MANHWA ★ MANHUA ★ COMICS ★ BOOKS ★ WORKSHOPS ★ PRIZES ★ ANIME ★ MANGA ★ MANHWA ★ MANHUA ★ COMICS ★ BOOKS ★ WORKSHOPS ★ PRIZES ★ </span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <h2 class="section-title reveal" data-i18n="about_title">About Us</h2>
+    <div class="about-grid">
+      <div class="card yellow reveal tilt">
+        <h3 data-i18n="about_h1">Who are we?</h3>
+        <p data-i18n="about_p1">We're a brand-new club for people who love stories drawn on paper and screen. New club, fresh energy, zero gatekeeping.</p>
+      </div>
+      <div class="card pink reveal tilt">
+        <h3 data-i18n="about_h2">What we do</h3>
+        <p data-i18n="about_p2">Drawing workshops, watch parties, reading circles, trivia battles, and surprise events.</p>
+      </div>
+      <div class="card blue reveal tilt">
+        <h3 data-i18n="about_h3">Who can join?</h3>
+        <p data-i18n="about_p3">Anyone! Whether you've read 500 chapters or you're just starting, there's a seat for you.</p>
+      </div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b data-count="0" id="stat-members">0</b><span data-i18n="stat_members">Members</span></div>
+      <div class="stat"><b data-count="0" id="stat-events">0</b><span data-i18n="stat_events">Events planned</span></div>
+      <div class="stat"><b data-count="0" id="stat-books">0</b><span data-i18n="stat_books">Recommendations</span></div>
+    </div>
+  </section>
+
+  <!-- MEMBERS -->
+  <section id="members" class="section">
+    <h2 class="section-title reveal" data-i18n="members_title">Meet the Crew</h2>
+    <div id="members-grid" class="members-grid"></div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events" class="section">
+    <h2 class="section-title reveal" data-i18n="events_title">Events &amp; Schedule</h2>
+    <div id="events-list" class="timeline"></div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section">
+    <h2 class="section-title reveal" data-i18n="gallery_title">Gallery</h2>
+    <p class="section-sub reveal" data-i18n="gallery_sub">Member art, workshop results and club moments. Click a panel to zoom.</p>
+    <div id="gallery-grid" class="gallery-grid"></div>
+  </section>
+
+  <!-- READING LIST -->
+  <section id="reading" class="section">
+    <h2 class="section-title reveal" data-i18n="reading_title">Recommendations &amp; Reading List</h2>
+    <div class="filters reveal" id="reading-filters"></div>
+    <div id="reading-grid" class="reading-grid"></div>
+  </section>
+
+  <!-- PRIZES -->
+  <section id="prizes" class="section">
+    <h2 class="section-title reveal" data-i18n="prizes_title">Prizes &amp; Points</h2>
+    <p class="section-sub reveal" data-i18n="prizes_sub">Show up to events, scan the event code once, collect points, then trade them for prizes.</p>
+
+    <div class="wallet reveal">
+      <div class="wallet-left">
+        <div id="demo-box">
+          <label for="member-name" data-i18n="wallet_name">Your name</label>
+          <input id="member-name" type="text" maxlength="30" data-i18n-ph="wallet_name_ph" placeholder="Type your name">
+        </div>
+        <button type="button" id="login-cta" class="btn btn-yellow" data-i18n="auth_cta" hidden>Log in to claim points</button>
+        <div id="claim-box">
+          <label for="event-code" data-i18n="wallet_code">Event code</label>
+          <div class="code-row">
+            <input id="event-code" type="text" maxlength="20" data-i18n-ph="wallet_code_ph" placeholder="e.g. POW-1205" autocapitalize="characters">
+            <button id="claim-btn" class="btn btn-yellow" data-i18n="wallet_claim">Claim!</button>
+          </div>
+        </div>
+        <p id="wallet-msg" class="wallet-msg" role="status"></p>
+      </div>
+      <div class="wallet-right">
+        <span class="wallet-label" data-i18n="wallet_balance">Your points</span>
+        <b id="wallet-points">0</b>
+        <small id="demo-note" data-i18n="wallet_demo">Demo mode: points are saved on this device only until the backend is connected.</small>
+      </div>
+    </div>
+
+    <div id="prizes-grid" class="prizes-grid"></div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join" class="section">
+    <h2 class="section-title reveal" data-i18n="join_title">Join the Club</h2>
+    <form id="join-form" class="form reveal" novalidate>
+      <div class="field"><label for="j-name" data-i18n="f_name">Name</label><input id="j-name" required></div>
+      <div class="field"><label for="j-grade" data-i18n="f_grade">Grade</label><input id="j-grade"></div>
+      <div class="field"><label for="j-dept" data-i18n="f_dept">Department</label><input id="j-dept"></div>
+      <div class="field"><label for="j-email" data-i18n="f_email">Email</label><input id="j-email" type="email" required></div>
+      <div class="field full"><label for="j-fav" data-i18n="f_fav">Favorite series</label><input id="j-fav"></div>
+      <div class="field full"><label for="j-why" data-i18n="f_why">Why do you want to join?</label><textarea id="j-why" rows="3"></textarea></div>
+      <button type="submit" class="btn btn-red" data-i18n="f_send">Send it!</button>
+      <p id="join-msg" class="form-msg" role="status"></p>
+    </form>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <h2 class="section-title reveal" data-i18n="contact_title">Contact</h2>
+    <div class="contact-grid">
+      <div class="card yellow reveal tilt"><h3>✉ Email</h3><p id="c-email">—</p></div>
+      <div class="card pink reveal tilt"><h3>◎ Instagram</h3><p id="c-insta">—</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>★ Comic &amp; Animation Club ★ <span data-i18n="footer">Made with love, ink and way too many dots.</span></p>
+  <p class="credits">Series artwork belongs to its creators and publishers, shown as fan tribute. KA-POW cover: public domain (see images/CREDITS.txt)</p>
+</footer>
+
+<div id="lightbox" class="lightbox" hidden><button class="lb-close" aria-label="Close">✕</button><div id="lb-content"></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="cloud.js"></script>
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

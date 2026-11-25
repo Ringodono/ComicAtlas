@@ -1,0 +1,10 @@
+rocket-top.jpg  Rocket Ship X #1 cover (Fox Feature Syndicate, 1951), cropped. Public domain.
+                https://commons.wikimedia.org/wiki/File:Rocket_Ship_X_comic_book.jpg
+
+series/*        Official cover art / promo banners (via the AniList image CDN) for:
+                Demon Slayer, Jujutsu Kaisen, Solo Leveling (Na Honjaman Level-Up).
+                These are COPYRIGHTED by their respective creators and publishers.
+                They are used here as fan tribute / promotion. If the site goes public and
+                anyone objects, remove them or swap for your own club artwork.
+
+events/*        Photos from the club's own events.
