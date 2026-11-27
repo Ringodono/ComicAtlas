@@ -222,8 +222,14 @@ footer .credits { font: 400 .75rem var(--body); letter-spacing: 0; color: #fff; 
 .stat span { font-weight: 700; text-transform: uppercase; font-size: .8rem; letter-spacing: 1px; }
 
 /* ---------- Members ---------- */
-.members-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; }
-.member { text-align: center; }
+.members-grid {
+  display: flex; gap: 1.5rem; overflow-x: auto; scrollbar-width: none; padding: 1rem 0 1.6rem; cursor: grab;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+.members-grid::-webkit-scrollbar { display: none; }
+.members-grid.dragging { cursor: grabbing; user-select: none; }
+.member { text-align: center; flex: 0 0 200px; }
 .avatar { width: 110px; height: 110px; margin: 0 auto .8rem; border: var(--border); border-radius: 50%; background: var(--c, var(--yellow)); display: grid; place-items: center; font: 3rem var(--display); color: var(--ink); position: relative; overflow: hidden; }
 .avatar::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(0,0,0,.2) 20%, transparent 22%); background-size: 8px 8px; }
 .avatar span { position: relative; }

@@ -117,13 +117,15 @@ function applyLang() {
 }
 
 /* ---------- Renderers ---------- */
+const CREW_COPIES = 3;   // the strip repeats the crew so it can loop forever
 function renderMembers() {
-  $("#members-grid").innerHTML = CONTENT.members.map((m, i) => `
-    <div class="card ${COLORS[(i + 3) % 6]} member reveal tilt">
+  const card = (m, i, copy) => `
+    <div class="card ${COLORS[(i + 3) % 6]} member tilt"${copy ? ' aria-hidden="true"' : ""}>
       <div class="avatar" style="--c:${colorVar(COLORS[i % 6])}">${m.img ? `<img src="${m.img}" alt="">` : `<span>${m.name.trim()[0] || "?"}</span>`}</div>
       <h3>${m.name}</h3>
       <div class="role">${L(m.role)}</div>
-    </div>`).join("");
+    </div>`;
+  $("#members-grid").innerHTML = Array.from({ length: CREW_COPIES }, (_, c) => CONTENT.members.map((m, i) => card(m, i, c)).join("")).join("");
 }
 
 function renderEvents() {
@@ -439,6 +441,51 @@ if (finePointer && !reduceMotion) {
     $$(".float").forEach((f, i) => { f.style.translate = `${x * (20 + i * 8)}px ${y * (20 + i * 8)}px`; });
   });
 }
+
+// Crew strip: drifts on its own, stops under the cursor or a finger, and can be dragged, scrolled or swiped
+(function crewStrip() {
+  const strip = $("#members-grid");
+  let pos = 0, last = performance.now(), hover = false, drag = null, touchUntil = 0;
+  const period = () => strip.children[CONTENT.members.length].offsetLeft - strip.children[0].offsetLeft;
+  const wrap = () => {
+    const p = period();
+    if (strip.scrollLeft >= p * 2) strip.scrollLeft -= p;
+    else if (strip.scrollLeft < 1) strip.scrollLeft += p;
+  };
+  strip.addEventListener("mouseenter", () => { hover = true; });
+  strip.addEventListener("mouseleave", () => { hover = false; });
+  strip.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse") return;
+    drag = { x: e.clientX, left: strip.scrollLeft };
+    strip.classList.add("dragging");
+  });
+  addEventListener("pointermove", e => {
+    if (!drag) return;
+    strip.scrollLeft = drag.left - (e.clientX - drag.x);
+    const before = strip.scrollLeft;
+    wrap();
+    drag.left += strip.scrollLeft - before;   // keep the grab point steady across a loop jump
+  });
+  addEventListener("pointerup", () => { drag = null; strip.classList.remove("dragging"); });
+  strip.addEventListener("touchstart", () => { touchUntil = Infinity; }, { passive: true });
+  strip.addEventListener("touchend", () => { touchUntil = performance.now() + 2500; }, { passive: true });
+  strip.addEventListener("scroll", wrap, { passive: true });
+  strip.addEventListener("dragstart", e => e.preventDefault());
+  const tick = now => {
+    const dt = Math.min(now - last, 50); last = now;
+    if (!reduceMotion && !hover && !drag && now > touchUntil && strip.children.length) {
+      if (Math.abs(strip.scrollLeft - pos) > 2) pos = strip.scrollLeft;   // something else moved it
+      pos += dt * .05;                         // pixels per ms; kept as a float so slow speeds aren't lost to rounding
+      const p = period();
+      if (pos >= p * 2) pos -= p;
+      strip.scrollLeft = pos;
+    } else {
+      pos = strip.scrollLeft;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(() => { strip.scrollLeft = pos = period(); requestAnimationFrame(tick); });
+})();
 
 // Active nav link
 const navObserver = new IntersectionObserver(entries => entries.forEach(en => {
