@@ -423,3 +423,10 @@ main { min-height: calc(100vh - 140px); overflow-x: clip; }
 .check-chip input:focus-visible + span { box-shadow: 0 0 0 3px var(--pink); }
 .app-areas { display: flex; flex-wrap: wrap; gap: .3rem; }
 .app-areas .badge { margin: 0; }
+
+/* ---------- Join tab: the two forms side by side on wide screens ---------- */
+.join-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; max-width: 1200px; margin: 0 auto; padding: 2.5rem clamp(1rem, 5vw, 4rem); }
+.join-pair > .section { padding: 0; margin: 0; max-width: none; min-width: 0; }
+.join-pair .form { max-width: none; }
+@media (max-width: 960px) { .join-pair { grid-template-columns: 1fr; gap: 3.5rem; } }
+@media (max-width: 700px) { .join-pair { padding-block: 1.75rem; } }
