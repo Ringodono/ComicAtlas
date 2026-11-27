@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet"></noscript>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,2 61,35 98,35 68,57 79,92 50,71 21,92 32,57 2,35 39,35' fill='%23ffd60a' stroke='%23111' stroke-width='6'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261127j">
+  <link rel="stylesheet" href="style.css?v=20261127l">
 </head>
 <body>
 
@@ -40,13 +40,13 @@
     <span class="logo-text">COMIC<small>&amp; ANIMATION CLUB</small></span>
   </a>
   <nav id="nav" aria-label="Main">
-    <a href="#home"><i aria-hidden="true">🏠</i><span data-i18n="nav_home">Home</span></a>
-    <a href="#events"><i aria-hidden="true">📅</i><span data-i18n="nav_events">Events</span></a>
-    <a href="#points"><i aria-hidden="true">⭐</i><span data-i18n="nav_points">Points</span></a>
-    <a href="#club"><i aria-hidden="true">👥</i><span data-i18n="nav_club">Club</span></a>
-    <a href="#reading"><i aria-hidden="true">📚</i><span data-i18n="nav_reading">Reading</span></a>
-    <a href="#join"><i aria-hidden="true">✋</i><span data-i18n="nav_join">Join</span></a>
-    <a href="#admin" id="nav-admin" hidden><i aria-hidden="true">🛠️</i><span data-i18n="nav_admin">Admin</span></a>
+    <a href="#home"><span data-i18n="nav_home">Home</span></a>
+    <a href="#events"><span data-i18n="nav_events">Events</span></a>
+    <a href="#points"><span data-i18n="nav_points">Points</span></a>
+    <a href="#club"><span data-i18n="nav_club">Club</span></a>
+    <a href="#reading"><span data-i18n="nav_reading">Reading</span></a>
+    <a href="#join"><span data-i18n="nav_join">Join</span></a>
+    <a href="#admin" id="nav-admin" hidden><span data-i18n="nav_admin">Admin</span></a>
   </nav>
   <div class="bar-actions">
     <button id="acct-btn" class="lang-btn" aria-haspopup="dialog" hidden>Log in</button>
@@ -199,12 +199,12 @@
   <section id="join" data-tab="join" class="section">
     <h2 class="section-title reveal" data-i18n="join_title">Join the Club</h2>
     <form id="join-form" class="form reveal" novalidate>
-      <div class="field"><label for="j-name" data-i18n="f_name">Name</label><input id="j-name" required></div>
+      <div class="field full"><label for="j-name" data-i18n="f_name">Name</label><input id="j-name" required></div>
       <div class="field"><label for="j-grade" data-i18n="f_grade">Grade</label><input id="j-grade"></div>
       <div class="field"><label for="j-dept" data-i18n="f_dept">Department</label><input id="j-dept"></div>
-      <div class="field"><label for="j-email" data-i18n="f_email">Email</label><input id="j-email" type="email" required></div>
+      <div class="field full"><label for="j-email" data-i18n="f_email">Email</label><input id="j-email" type="email" required></div>
       <div class="field full"><label for="j-fav" data-i18n="f_fav">Favorite series</label><input id="j-fav"></div>
-      <div class="field full"><label for="j-why" data-i18n="f_why">Why do you want to join?</label><textarea id="j-why" rows="3"></textarea></div>
+      <div class="field full"><label for="j-why" data-i18n="f_why">Why do you want to join?</label><textarea id="j-why" rows="2"></textarea></div>
       <button type="submit" class="btn btn-red" data-i18n="f_send">Send it!</button>
       <p id="join-msg" class="form-msg" role="status"></p>
     </form>
@@ -241,10 +241,10 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=20261127j"></script>
-<script src="cloud.js?v=20261127j"></script>
-<script src="content.js?v=20261127j"></script>
-<script src="script.js?v=20261127j"></script>
-<script src="admin.js?v=20261127j"></script>
+<script src="config.js?v=20261127l"></script>
+<script src="cloud.js?v=20261127l"></script>
+<script src="content.js?v=20261127l"></script>
+<script src="script.js?v=20261127l"></script>
+<script src="admin.js?v=20261127l"></script>
 </body>
 </html>

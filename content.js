@@ -67,8 +67,8 @@ const CONTENT = {
     { title: { en: "Kahoot: One Piece round", tr: "Kahoot: One Piece turu" }, by: "Kahoot night",    color: "blue",   img: "images/events/kahoot-playing.jpg" },
     { title: { en: "Vampire & Villager", tr: "Vampir & Köylü" },              by: "Game night",      color: "red",    img: "images/events/vampire-villager-1.jpg" },
     { title: { en: "Night phase", tr: "Gece evresi" },                        by: "Game night",      color: "purple", img: "images/events/vampire-villager-2.jpg", ar: "3/4" },
-    { title: { en: "Your art here", tr: "Çiziminiz burada" }, by: "Member", color: "pink" },
-    { title: { en: "Club mascot?", tr: "Kulüp maskotu?" },     by: "Member", color: "green" }
+    { title: { en: "Send us your art!", tr: "Çizimini bize gönder!" }, by: "Member", color: "pink" },
+    { title: { en: "Club mascot (incoming)", tr: "Kulüp maskotu (yolda)" }, by: "Member", color: "green" }
   ],
 
   // Prizes are to be announced. Add entries like:

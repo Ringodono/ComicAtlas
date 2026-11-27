@@ -112,7 +112,6 @@ img, svg { max-width: 100%; }
   .lang-btn { padding: .25rem .6rem !important; font-size: .8rem !important; }
 }
 @media (max-width: 380px) { .logo-text { display: none; } }
-#nav a i { display: none; font-style: normal; }
 
 /* Phones and tablets: the tabs become an app-style bar along the bottom */
 @media (max-width: 960px) {
@@ -123,14 +122,13 @@ img, svg { max-width: 100%; }
     padding: .35rem .3rem calc(.35rem + env(safe-area-inset-bottom));
   }
   #nav a {
-    display: flex; flex-direction: column; align-items: center; gap: .15rem; min-width: 0;
-    font-size: clamp(.62rem, 2.7vw, .9rem); padding: .3rem 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    min-width: 0; text-align: center; font-size: clamp(.72rem, 3.3vw, 1.05rem);
+    padding: .55rem 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  #nav a i { display: block; font-size: 1.35rem; line-height: 1; }
   #nav a:hover { background: none; border-color: transparent; transform: none; }
   #nav a.active { background: #fff; border-color: var(--ink); transform: none; }
-  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-  .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
 
 /* ---------- Buttons ---------- */
@@ -202,7 +200,7 @@ footer .credits { font: 400 .75rem var(--body); letter-spacing: 0; color: #fff; 
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Sections ---------- */
-.section { padding: 5rem clamp(1rem, 5vw, 4rem); max-width: 1200px; margin: 0 auto; }
+.section { padding: 2.5rem clamp(1rem, 5vw, 4rem); max-width: 1200px; margin: 0 auto; }
 .section-title {
   display: inline-block; font: clamp(2.4rem, 6vw, 4rem)/1 var(--display); letter-spacing: 2px; color: #fff;
   background: var(--red); border: var(--border); box-shadow: var(--shadow); padding: .2rem 1.2rem; transform: rotate(-2deg); margin-bottom: 2rem;
@@ -331,12 +329,15 @@ input, textarea {
   border-radius: 8px; width: 100%; transition: box-shadow .15s, transform .15s;
 }
 input:focus, textarea:focus { outline: none; box-shadow: 5px 5px 0 var(--pink); transform: translate(-2px,-2px); }
-.form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: #fff; border: var(--border); box-shadow: var(--shadow); padding: 1.5rem; max-width: 760px; }
-.field label { display: block; font: 1.2rem var(--display); letter-spacing: 1px; margin-bottom: .2rem; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 1rem; background: #fff; border: var(--border); box-shadow: var(--shadow); padding: 1.1rem 1.2rem; max-width: 560px; }
+.field label { display: block; font: 1.05rem var(--display); letter-spacing: 1px; margin-bottom: .15rem; }
+.form input, .form textarea { padding: .45rem .7rem; }
+.form .btn { font-size: 1.25rem; padding: .35rem 1.1rem; }
 .field.full, .form .btn, .form-msg { grid-column: 1 / -1; }
 .form .btn { justify-self: start; }
-.form-msg { font-weight: 700; min-height: 1.5em; }
-@media (max-width: 560px) { .form { grid-template-columns: 1fr; } }
+.form-msg { font-weight: 700; }
+.form-msg:empty { display: none; }
+.form .field { min-width: 0; }   /* lets Grade and Department share a row on phones */
 
 /* ---------- Footer / Toast ---------- */
 footer { background: var(--ink); color: var(--yellow); text-align: center; padding: 2rem 1rem; font: 1.3rem var(--display); letter-spacing: 1px; margin-top: 3rem; }
@@ -362,8 +363,8 @@ footer span { color: #fff; font-family: var(--body); font-size: .9rem; letter-sp
 #c-email a, #c-insta a { color: inherit; font-weight: 700; word-break: break-all; }
 
 /* ---------- Tabs ---------- */
-body:not(.tab-home) main { padding-top: 20px; }
-@media (max-width: 700px) { .section { padding-block: 3rem; } }
+body:not(.tab-home) main { padding-top: 70px; }   /* clears the fixed top bar */
+@media (max-width: 700px) { .section { padding-block: 1.75rem; } }
 main { min-height: calc(100vh - 140px); overflow-x: clip; }
 .next-all { margin-top: 1.5rem; }
 #next[data-empty="1"] { display: none; }
