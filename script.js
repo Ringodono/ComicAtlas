@@ -1,8 +1,8 @@
 /* ---------- Translations for page labels (club content lives in content.js) ---------- */
 const I18N = {
   en: {
-    nav_about: "About", nav_members: "Members", nav_events: "Events", nav_gallery: "Gallery",
-    nav_reading: "Reading List", nav_prizes: "Prizes", nav_join: "Join", nav_contact: "Contact",
+    nav_home: "Home", nav_events: "Events", nav_points: "Points", nav_club: "Club", nav_reading: "Reading", nav_join: "Join",
+    next_title: "Next Up", next_all: "All events →",
     hero_kicker: "★ Issue #1 — Now recruiting ★",
     hero_l1: "COMICS", hero_l2: "ANIME", hero_l3: "& MORE!",
     hero_sub: "The school club for anime, manga, manhwa, manhua, comics and books. Workshops, events, and prizes you actually want.",
@@ -40,8 +40,8 @@ const I18N = {
     types: { anime: "Anime", manga: "Manga", manhwa: "Manhwa", manhua: "Manhua", donghua: "Donghua", comic: "Comic", book: "Book" }
   },
   tr: {
-    nav_about: "Hakkımızda", nav_members: "Üyeler", nav_events: "Etkinlikler", nav_gallery: "Galeri",
-    nav_reading: "Okuma Listesi", nav_prizes: "Ödüller", nav_join: "Katıl", nav_contact: "İletişim",
+    nav_home: "Ana Sayfa", nav_events: "Etkinlikler", nav_points: "Puanlar", nav_club: "Kulüp", nav_reading: "Okuma", nav_join: "Katıl",
+    next_title: "Sıradaki Etkinlik", next_all: "Tüm etkinlikler →",
     hero_kicker: "★ Sayı #1 — Üye alımı başladı ★",
     hero_l1: "ÇİZGİ ROMAN", hero_l2: "ANİME", hero_l3: "& DAHASI!",
     hero_sub: "Anime, manga, manhwa, manhua, çizgi roman ve kitap severlerin okul kulübü. Atölyeler, etkinlikler ve gerçekten isteyeceğin ödüller.",
@@ -131,7 +131,7 @@ function renderMembers() {
 function renderEvents() {
   const today = new Date().toISOString().slice(0, 10);
   const sorted = [...CONTENT.events].sort((a, b) => a.date.localeCompare(b.date));
-  $("#events-list").innerHTML = sorted.map(e => {
+  const html = e => {
     const d = new Date(e.date + "T12:00:00");
     const month = d.toLocaleDateString(lang === "tr" ? "tr-TR" : "en-US", { month: "short" }).toUpperCase();
     return `
@@ -144,7 +144,11 @@ function renderEvents() {
       </div>
       ${e.points ? `<div class="pts">+${e.points}<small>${t("m_pts")}</small></div>` : ""}
     </article>`;
-  }).join("");
+  };
+  $("#events-list").innerHTML = sorted.map(html).join("");
+  const next = sorted.find(e => e.date >= today);
+  $("#next").dataset.empty = next ? "" : "1";
+  $("#next-event").innerHTML = next ? html(next) : "";
 }
 
 function artHTML(g, i) {
@@ -488,15 +492,20 @@ if (finePointer && !reduceMotion) {
 })();
 
 // Active nav link
-const navObserver = new IntersectionObserver(entries => entries.forEach(en => {
-  if (en.isIntersecting) $$("#nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
-}), { rootMargin: "-45% 0px -50% 0px" });
-$$("main section[id]").forEach(s => navObserver.observe(s));
-
-// Mobile menu
-const burger = $("#burger"), nav = $("#nav");
-burger.addEventListener("click", () => { const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
-nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
+// Tabs: each nav link shows only its own sections. Links to a section (e.g. #contact) open its tab and scroll to it.
+const TABS = ["home", "events", "points", "club", "reading", "join"];
+function showTab() {
+  const id = location.hash.slice(1) || "home";
+  const target = document.getElementById(id);
+  const tab = TABS.includes(id) ? id : target?.closest("[data-tab]")?.dataset.tab || "home";
+  $$("[data-tab]").forEach(el => { el.hidden = el.dataset.tab !== tab; });
+  $$("#nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + tab));
+  document.body.className = document.body.className.replace(/\btab-\w+/g, "").trim() + " tab-" + tab;
+  if (target && !TABS.includes(id)) target.scrollIntoView({ behavior: "instant" });
+  else scrollTo({ top: 0, behavior: "instant" });
+  observeReveals();
+}
+addEventListener("hashchange", showTab);
 
 // Lightbox
 $("#lightbox").addEventListener("click", e => { if (e.target.id === "lightbox" || e.target.closest(".lb-close")) $("#lightbox").hidden = true; });
@@ -508,5 +517,6 @@ $("#lang-btn").addEventListener("click", () => { lang = lang === "en" ? "tr" : "
 /* ---------- Boot ---------- */
 $("#member-name").value = wallet.name;
 applyLang();
+showTab();
 addEventListener("load", () => setTimeout(() => $("#loader").classList.add("done"), 900));
 setTimeout(() => $("#loader").classList.add("done"), 3500); // safety net if load stalls
