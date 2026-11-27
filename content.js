@@ -22,7 +22,7 @@ const CONTENT = {
     { name: "Jubran",   role: { en: "Staff", tr: "Ekip" } }
   ],
 
-  // Schedule shown on the site. Real event codes live only in Supabase (Table Editor > events).
+  // Backup schedule, only shown if the database cannot be reached. The real one is edited in the Admin tab.
   // Optional: time ("16:00"), points (shown as "+10 pts"), desc.
   events: [
     { date: "2026-12-04",

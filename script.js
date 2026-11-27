@@ -1,7 +1,7 @@
 /* ---------- Translations for page labels (club content lives in content.js) ---------- */
 const I18N = {
   en: {
-    nav_home: "Home", nav_events: "Events", nav_points: "Points", nav_club: "Club", nav_reading: "Reading", nav_join: "Join",
+    nav_home: "Home", nav_events: "Events", nav_points: "Points", nav_club: "Club", nav_reading: "Reading", nav_join: "Join", nav_admin: "Admin",
     next_title: "Next Up", next_all: "All events →",
     hero_kicker: "★ Issue #1 — Now recruiting ★",
     hero_l1: "COMICS", hero_l2: "ANIME", hero_l3: "& MORE!",
@@ -16,12 +16,10 @@ const I18N = {
     gallery_title: "Gallery", gallery_sub: "Member art, workshop results and club moments. Click a panel to zoom.",
     reading_title: "Recommendations & Reading List", all: "ALL",
     prizes_title: "Prizes & Points",
-    prizes_sub: "Show up to events, scan the event code once, and collect points. Prizes are coming soon!",
+    prizes_sub: "Come to events and officers add your points afterwards. Collect points, then trade them for prizes.",
+    wallet_how: "Sign up with your student number. When you come to an event, officers add your points.",
+    wallet_mine: "Your events", wallet_none: "No events yet. Come to the next one!", wallet_balance: "Your points",
     prizes_tba: "To be announced", prizes_tba_sub: "We're picking the prizes. Keep collecting points!",
-    wallet_name: "Your name", wallet_name_ph: "Type your name", wallet_code: "Event code", wallet_code_ph: "e.g. POW-1205",
-    wallet_claim: "Claim!", wallet_balance: "Your points",
-    wallet_demo: "Demo mode: points are saved on this device only until the backend is connected.",
-    m_need_name: "Type your name first!", m_bad_code: "Hmm, that code doesn't exist.", m_used: "You already claimed that one!",
     m_got: "+{n} points! Nice!", m_redeemed: "Redeemed: {p}!", m_more: "{n} more points", m_redeem: "Redeem", m_ready: "You can get this!",
     m_pts: "pts", m_points: "POINTS",
     auth_login: "Log in", auth_signup: "Sign up", auth_name: "Display name", auth_pass: "Password (8+ characters)",
@@ -29,8 +27,7 @@ const I18N = {
     auth_forgot: "Forgot password?", auth_ask_officer: "Ask a club officer to reset your password.",
     auth_bad_login: "Wrong student number or password.", auth_taken: "That student number already has an account. Log in, or tell an officer if it isn't yours.",
     auth_change: "Change password", auth_new_pass: "New password (8+ characters)", auth_save_pass: "Save password", auth_pass_saved: "Password updated!",
-    auth_logout: "Log out", auth_cta: "Log in to claim points", auth_hi: "Hi, {n}!", auth_fill: "Fill in every field (password 8+ characters).",
-    m_login: "Log in first to claim points!", m_throttle: "Too many wrong codes. Try again in a few minutes.",
+    auth_logout: "Log out", auth_cta: "Log in to see your points", auth_hi: "Hi, {n}!", auth_fill: "Fill in every field (password 8+ characters).",
     m_err: "Something went wrong. Please try again.", f_ok_real: "Thanks {n}! We got your application.",
     join_title: "Join the Club", f_name: "Name", f_grade: "Grade", f_dept: "Department", f_email: "Email", f_fav: "Favorite series",
     f_why: "Why do you want to join?", f_send: "Send it!",
@@ -40,7 +37,7 @@ const I18N = {
     types: { anime: "Anime", manga: "Manga", manhwa: "Manhwa", manhua: "Manhua", donghua: "Donghua", comic: "Comic", book: "Book" }
   },
   tr: {
-    nav_home: "Ana Sayfa", nav_events: "Etkinlikler", nav_points: "Puanlar", nav_club: "Kulüp", nav_reading: "Okuma", nav_join: "Katıl",
+    nav_home: "Ana Sayfa", nav_events: "Etkinlikler", nav_points: "Puanlar", nav_club: "Kulüp", nav_reading: "Okuma", nav_join: "Katıl", nav_admin: "Yönetim",
     next_title: "Sıradaki Etkinlik", next_all: "Tüm etkinlikler →",
     hero_kicker: "★ Sayı #1 — Üye alımı başladı ★",
     hero_l1: "ÇİZGİ ROMAN", hero_l2: "ANİME", hero_l3: "& DAHASI!",
@@ -55,12 +52,10 @@ const I18N = {
     gallery_title: "Galeri", gallery_sub: "Üye çizimleri, atölye sonuçları ve kulüp anları. Büyütmek için bir panele tıkla.",
     reading_title: "Öneriler & Okuma Listesi", all: "HEPSİ",
     prizes_title: "Ödüller & Puanlar",
-    prizes_sub: "Etkinliklere gel, etkinlik kodunu bir kez okut ve puan topla. Ödüller çok yakında!",
+    prizes_sub: "Etkinliklere gel, puanlarını yöneticiler sonradan ekler. Puan topla, sonra ödüllerle değiştir.",
+    wallet_how: "Öğrenci numaranla kayıt ol. Bir etkinliğe geldiğinde yöneticiler puanlarını ekler.",
+    wallet_mine: "Katıldığın etkinlikler", wallet_none: "Henüz etkinlik yok. Bir sonrakine gel!", wallet_balance: "Puanların",
     prizes_tba: "Yakında açıklanacak", prizes_tba_sub: "Ödülleri seçiyoruz. Puan toplamaya devam et!",
-    wallet_name: "Adın", wallet_name_ph: "Adını yaz", wallet_code: "Etkinlik kodu", wallet_code_ph: "örn. POW-1205",
-    wallet_claim: "Al!", wallet_balance: "Puanların",
-    wallet_demo: "Demo modu: puanlar sunucu bağlanana kadar yalnızca bu cihazda saklanır.",
-    m_need_name: "Önce adını yaz!", m_bad_code: "Hmm, böyle bir kod yok.", m_used: "Bu kodu zaten kullandın!",
     m_got: "+{n} puan! Harika!", m_redeemed: "Alındı: {p}!", m_more: "{n} puan daha", m_redeem: "Al", m_ready: "Bunu alabilirsin!",
     m_pts: "puan", m_points: "PUAN",
     auth_login: "Giriş yap", auth_signup: "Kayıt ol", auth_name: "Görünen ad", auth_pass: "Şifre (en az 8 karakter)",
@@ -68,8 +63,7 @@ const I18N = {
     auth_forgot: "Şifremi unuttum", auth_ask_officer: "Şifreni sıfırlamak için bir kulüp yöneticisine yaz.",
     auth_bad_login: "Öğrenci numarası veya şifre yanlış.", auth_taken: "Bu öğrenci numarasıyla zaten bir hesap var. Giriş yap ya da senin değilse bir yöneticiye haber ver.",
     auth_change: "Şifre değiştir", auth_new_pass: "Yeni şifre (en az 8 karakter)", auth_save_pass: "Şifreyi kaydet", auth_pass_saved: "Şifre güncellendi!",
-    auth_logout: "Çıkış yap", auth_cta: "Puan almak için giriş yap", auth_hi: "Selam, {n}!", auth_fill: "Tüm alanları doldur (şifre en az 8 karakter).",
-    m_login: "Puan almak için önce giriş yap!", m_throttle: "Çok fazla yanlış kod. Birkaç dakika sonra tekrar dene.",
+    auth_logout: "Çıkış yap", auth_cta: "Puanlarını görmek için giriş yap", auth_hi: "Selam, {n}!", auth_fill: "Tüm alanları doldur (şifre en az 8 karakter).",
     m_err: "Bir şeyler ters gitti. Lütfen tekrar dene.", f_ok_real: "Teşekkürler {n}! Başvurunu aldık.",
     join_title: "Kulübe Katıl", f_name: "Ad", f_grade: "Sınıf", f_dept: "Bölüm", f_email: "E-posta", f_fav: "Favori seri",
     f_why: "Neden katılmak istiyorsun?", f_send: "Gönder!",
@@ -93,15 +87,19 @@ const finePointer = matchMedia("(pointer: fine)").matches;
 let lang = store.get("lang", "en");
 if (!I18N[lang]) lang = "en";
 let activeFilter = "all";
-let wallet = store.get("wallet", { name: "", claimed: [], redeemed: [] });   // demo mode only
-let acct = null;          // cloud mode: { name, points } when logged in
+let acct = null;          // { name, studentNo, isAdmin, points, attended } when logged in
 let cloudPrizes = [];
+let cloudEvents = null;   // schedule from the database; content.js is the fallback
+let memberCount = null;   // number of accounts
 let authMode = "in";      // "in" | "up"
 let changingPass = false;
 
 const t = (k, vars = {}) => (I18N[lang][k] ?? I18N.en[k] ?? k).replace(/\{(\w+)\}/g, (_, v) => vars[v]);
-const L = obj => obj[lang] ?? obj.en;
+const L = obj => obj ? obj[lang] ?? obj.en : "";
 const colorVar = c => `var(--${c})`;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const eventList = () => cloudEvents || CONTENT.events;
+const shortDate = d => new Date(d + "T12:00:00").toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "short" });
 
 /* ---------- Language ---------- */
 function applyLang() {
@@ -130,7 +128,7 @@ function renderMembers() {
 
 function renderEvents() {
   const today = new Date().toISOString().slice(0, 10);
-  const sorted = [...CONTENT.events].sort((a, b) => a.date.localeCompare(b.date));
+  const sorted = [...eventList()].sort((a, b) => a.date.localeCompare(b.date));
   const html = e => {
     const d = new Date(e.date + "T12:00:00");
     const month = d.toLocaleDateString(lang === "tr" ? "tr-TR" : "en-US", { month: "short" }).toUpperCase();
@@ -138,9 +136,9 @@ function renderEvents() {
     <article class="event reveal ${e.date < today ? "past" : ""}">
       <div class="event-date"><span class="d">${d.getDate()}</span><span class="m">${month}</span></div>
       <div>
-        <p class="meta">${[e.time, L(e.place)].filter(Boolean).join(" · ")}</p>
-        <h3>${L(e.title)}</h3>
-        ${e.desc ? `<p>${L(e.desc)}</p>` : ""}
+        <p class="meta">${esc([e.time, L(e.place)].filter(Boolean).join(" · "))}</p>
+        <h3>${esc(L(e.title))}</h3>
+        ${e.desc ? `<p>${esc(L(e.desc))}</p>` : ""}
       </div>
       ${e.points ? `<div class="pts">+${e.points}<small>${t("m_pts")}</small></div>` : ""}
     </article>`;
@@ -181,12 +179,7 @@ function renderReading() {
 }
 
 const prizeList = () => Cloud.enabled ? cloudPrizes : CONTENT.prizes;
-const balance = () => {
-  if (Cloud.enabled) return acct ? acct.points : 0;
-  const earned = wallet.claimed.reduce((s, code) => s + (CONTENT.events.find(e => e.code === code)?.points || 0), 0);
-  const spent = wallet.redeemed.reduce((s, i) => s + (CONTENT.prizes[i]?.cost || 0), 0);
-  return earned - spent;
-};
+const balance = () => acct ? acct.points : 0;
 
 function renderPrizes(bump) {
   const bal = balance();
@@ -207,11 +200,11 @@ function renderPrizes(bump) {
     const can = bal >= p.cost;
     return `
     <div class="card ${COLORS[i % 6]} prize reveal tilt">
-      <span class="icon">${p.icon}</span>
-      <h3>${L(p.name)}</h3>
+      <span class="icon">${esc(p.icon)}</span>
+      <h3>${esc(L(p.name))}</h3>
       <div class="cost">${p.cost} ${t("m_points")}</div>
       <div class="progress"><i style="width:${Math.min(100, bal / p.cost * 100)}%"></i></div>
-      <button class="btn btn-red" data-p="${i}" ${can && (!Cloud.enabled || acct) ? "" : "disabled"}>${can ? t("m_redeem") : t("m_more", { n: p.cost - bal })}</button>
+      <button class="btn btn-red" data-p="${i}" ${can && acct ? "" : "disabled"}>${can ? t("m_redeem") : t("m_more", { n: p.cost - bal })}</button>
     </div>`;
   }).join("");
   $$("#prizes-grid [data-p]").forEach(b => b.addEventListener("click", () => redeem(+b.dataset.p)));
@@ -219,13 +212,13 @@ function renderPrizes(bump) {
 
 function renderAll() {
   renderMembers(); renderEvents(); renderGallery(); renderReading(); renderPrizes();
-  $("#stat-members").dataset.count = CONTENT.members.length;
-  $("#stat-events").dataset.count = CONTENT.events.length;
+  $("#stat-members").dataset.count = memberCount ?? CONTENT.members.length;
+  $("#stat-events").dataset.count = eventList().length;
   $("#stat-books").dataset.count = CONTENT.reading.length;
   observeReveals(); bindTilt(); countUps();
 }
 
-/* ---------- Points (demo; swap for a backend call later) ---------- */
+/* ---------- Points ---------- */
 function toast(msg) {
   const el = $("#toast");
   el.textContent = msg; el.classList.add("show");
@@ -245,45 +238,12 @@ function confetti(x, y, n = 18) {
     setTimeout(() => s.remove(), 900);
   }
 }
-$("#member-name").addEventListener("input", e => { wallet.name = e.target.value.trim(); store.set("wallet", wallet); });
-
-const CLAIM_ERR = { login: "m_login", bad_code: "m_bad_code", used: "m_used", throttled: "m_throttle" };
-$("#claim-btn").addEventListener("click", async e => {
-  const msg = $("#wallet-msg");
-  const code = $("#event-code").value.trim().toUpperCase();
-  const x = e.clientX, y = e.clientY;
-  let pts;
-  if (Cloud.enabled) {
-    if (!acct) { msg.textContent = t("m_login"); return; }
-    if (!code) return;
-    const r = await Cloud.claim(code);
-    if (!r.ok) { msg.textContent = t(CLAIM_ERR[r.reason] || "m_err"); return; }
-    pts = r.points;
-    await refreshAccount();
-  } else {
-    if (!wallet.name) { msg.textContent = t("m_need_name"); return; }
-    const ev = CONTENT.events.find(v => v.code === code);
-    if (!ev) { msg.textContent = t("m_bad_code"); return; }
-    if (wallet.claimed.includes(code)) { msg.textContent = t("m_used"); return; }
-    wallet.claimed.push(code); store.set("wallet", wallet);
-    pts = ev.points;
-  }
-  $("#event-code").value = "";
-  msg.textContent = t("m_got", { n: pts });
-  toast(t("m_got", { n: pts }));
-  confetti(x, y);
-  renderPrizes(true); observeReveals(); bindTilt();
-});
 async function redeem(i) {
   const p = prizeList()[i];
-  if (!p || balance() < p.cost) return;
-  if (Cloud.enabled) {
-    const r = await Cloud.redeem(p.id);
-    if (!r.ok) { toast(t("m_err")); await refreshAccount(); return; }
-    await refreshAccount();
-  } else {
-    wallet.redeemed.push(i); store.set("wallet", wallet);
-  }
+  if (!p || !acct || balance() < p.cost) return;
+  const r = await Cloud.redeem(p.id);
+  await refreshAccount();
+  if (!r.ok) { toast(t("m_err")); return; }
   toast(t("m_redeemed", { p: L(p.name) }));
   confetti(innerWidth / 2, innerHeight / 2, 40);
   renderPrizes(true); observeReveals(); bindTilt();
@@ -292,15 +252,20 @@ async function redeem(i) {
 /* ---------- Accounts (only when config.js has Supabase keys) ---------- */
 function updateWalletUI() {
   const cloud = Cloud.enabled;
-  $("#demo-box").hidden = cloud;
-  $("#demo-note").hidden = cloud;
   $("#acct-btn").hidden = !cloud;
+  $("#nav-admin").hidden = !acct?.isAdmin;
+  $("#my-events-box").hidden = !acct;
+  if (acct) {
+    const mine = eventList().filter(e => acct.attended.includes(e.id));
+    $("#my-events").innerHTML = mine.length
+      ? mine.map(e => `<li><b>${shortDate(e.date)}</b> ${esc(L(e.title))} <span>+${e.points}</span></li>`).join("")
+      : `<li>${t("wallet_none")}</li>`;
+  }
   $("#acct-btn").textContent = acct ? "👤 " + acct.name : t("auth_login");
   $("#login-cta").hidden = !cloud || !!acct;
   $("#auth-box").hidden = !cloud || !!acct;
   $("#newpass-form").hidden = !acct || !changingPass;
   $("#user-box").hidden = !acct || changingPass;
-  $("#claim-box").hidden = cloud && !acct;
   if (acct) $("#u-hi").textContent = t("auth_hi", { n: acct.name });
   const up = authMode === "up";
   $("#tab-in").classList.toggle("on", !up); $("#tab-up").classList.toggle("on", up);
@@ -314,6 +279,16 @@ async function refreshAccount() {
   const session = await Cloud.session();
   acct = session ? await Cloud.account() : null;
   updateWalletUI(); renderPrizes(); observeReveals(); bindTilt();
+  // The admin tab can only open (or must close) once we know who is logged in
+  if (location.hash === "#admin" && $("#admin").hidden === !!acct?.isAdmin) showTab();
+}
+// Schedule, prizes and member count come from the database when it's connected
+async function loadPublic() {
+  const [events, prizes, count] = await Promise.all([Cloud.events(), Cloud.prizes(), Cloud.memberCount()]);
+  if (events) cloudEvents = events;
+  cloudPrizes = prizes;
+  if (count != null) memberCount = count;
+  renderAll(); updateWalletUI();
 }
 if (Cloud.enabled) {
   const pop = $("#auth-pop"), openPop = () => { pop.hidden = false; $("#auth-msg").textContent = ""; (acct ? $("#logout-btn") : $("#a-num")).focus(); };
@@ -358,7 +333,7 @@ if (Cloud.enabled) {
     updateWalletUI();
   });
   Cloud.onAuth(() => setTimeout(refreshAccount));   // fires on login, logout, and page load with a saved session
-  Cloud.prizes().then(p => { cloudPrizes = p; renderPrizes(); observeReveals(); bindTilt(); });
+  loadPublic();
 }
 
 /* ---------- Join form ---------- */
@@ -493,17 +468,19 @@ if (finePointer && !reduceMotion) {
 
 // Active nav link
 // Tabs: each nav link shows only its own sections. Links to a section (e.g. #contact) open its tab and scroll to it.
-const TABS = ["home", "events", "points", "club", "reading", "join"];
+const TABS = ["home", "events", "points", "club", "reading", "join", "admin"];
 function showTab() {
   const id = location.hash.slice(1) || "home";
   const target = document.getElementById(id);
-  const tab = TABS.includes(id) ? id : target?.closest("[data-tab]")?.dataset.tab || "home";
+  let tab = TABS.includes(id) ? id : target?.closest("[data-tab]")?.dataset.tab || "home";
+  if (tab === "admin" && !acct?.isAdmin) tab = "home";
   $$("[data-tab]").forEach(el => { el.hidden = el.dataset.tab !== tab; });
   $$("#nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + tab));
   document.body.className = document.body.className.replace(/\btab-\w+/g, "").trim() + " tab-" + tab;
   if (target && !TABS.includes(id)) target.scrollIntoView({ behavior: "instant" });
   else scrollTo({ top: 0, behavior: "instant" });
   observeReveals();
+  if (tab === "admin") Admin.show();
 }
 addEventListener("hashchange", showTab);
 
@@ -515,7 +492,6 @@ addEventListener("keydown", e => { if (e.key === "Escape") $("#lightbox").hidden
 $("#lang-btn").addEventListener("click", () => { lang = lang === "en" ? "tr" : "en"; store.set("lang", lang); applyLang(); });
 
 /* ---------- Boot ---------- */
-$("#member-name").value = wallet.name;
 applyLang();
 showTab();
 addEventListener("load", () => setTimeout(() => $("#loader").classList.add("done"), 900));

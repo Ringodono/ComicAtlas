@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet"></noscript>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,2 61,35 98,35 68,57 79,92 50,71 21,92 32,57 2,35 39,35' fill='%23ffd60a' stroke='%23111' stroke-width='6'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261127h">
+  <link rel="stylesheet" href="style.css?v=20261127j">
 </head>
 <body>
 
@@ -46,6 +46,7 @@
     <a href="#club"><i aria-hidden="true">👥</i><span data-i18n="nav_club">Club</span></a>
     <a href="#reading"><i aria-hidden="true">📚</i><span data-i18n="nav_reading">Reading</span></a>
     <a href="#join"><i aria-hidden="true">✋</i><span data-i18n="nav_join">Join</span></a>
+    <a href="#admin" id="nav-admin" hidden><i aria-hidden="true">🛠️</i><span data-i18n="nav_admin">Admin</span></a>
   </nav>
   <div class="bar-actions">
     <button id="acct-btn" class="lang-btn" aria-haspopup="dialog" hidden>Log in</button>
@@ -173,28 +174,21 @@
   <!-- PRIZES -->
   <section id="prizes" data-tab="points" class="section">
     <h2 class="section-title reveal" data-i18n="prizes_title">Prizes &amp; Points</h2>
-    <p class="section-sub reveal" data-i18n="prizes_sub">Show up to events, scan the event code once, collect points, then trade them for prizes.</p>
+    <p class="section-sub reveal" data-i18n="prizes_sub">Come to events and officers add your points afterwards. Collect points, then trade them for prizes.</p>
 
     <div class="wallet reveal">
       <div class="wallet-left">
-        <div id="demo-box">
-          <label for="member-name" data-i18n="wallet_name">Your name</label>
-          <input id="member-name" type="text" maxlength="30" data-i18n-ph="wallet_name_ph" placeholder="Type your name">
-        </div>
-        <button type="button" id="login-cta" class="btn btn-yellow" data-i18n="auth_cta" hidden>Log in to claim points</button>
-        <div id="claim-box">
-          <label for="event-code" data-i18n="wallet_code">Event code</label>
-          <div class="code-row">
-            <input id="event-code" type="text" maxlength="20" data-i18n-ph="wallet_code_ph" placeholder="e.g. POW-1205" autocapitalize="characters">
-            <button id="claim-btn" class="btn btn-yellow" data-i18n="wallet_claim">Claim!</button>
-          </div>
+        <p class="wallet-how" data-i18n="wallet_how">Sign up with your student number. When you come to an event, officers add your points.</p>
+        <button type="button" id="login-cta" class="btn btn-yellow" data-i18n="auth_cta" hidden>Log in to see your points</button>
+        <div id="my-events-box" hidden>
+          <h3 data-i18n="wallet_mine">Your events</h3>
+          <ul id="my-events" class="my-events"></ul>
         </div>
         <p id="wallet-msg" class="wallet-msg" role="status"></p>
       </div>
       <div class="wallet-right">
         <span class="wallet-label" data-i18n="wallet_balance">Your points</span>
         <b id="wallet-points">0</b>
-        <small id="demo-note" data-i18n="wallet_demo">Demo mode: points are saved on this device only until the backend is connected.</small>
       </div>
     </div>
 
@@ -224,6 +218,18 @@
       <div class="card pink reveal tilt"><h3>◎ Instagram</h3><p id="c-insta">—</p></div>
     </div>
   </section>
+  <!-- ADMIN: only shown to admin accounts; the database also refuses everyone else -->
+  <section id="admin" data-tab="admin" class="section admin">
+    <h2 class="section-title">Admin</h2>
+    <div class="admin-tabs">
+      <button type="button" class="chip on" data-panel="members">Members</button>
+      <button type="button" class="chip" data-panel="events">Events</button>
+      <button type="button" class="chip" data-panel="prizes">Prizes</button>
+      <button type="button" class="chip" data-panel="apps">Applications</button>
+    </div>
+    <p id="admin-msg" class="admin-msg" role="status"></p>
+    <div id="admin-body" class="admin-body"></div>
+  </section>
 </main>
 
 <footer>
@@ -235,9 +241,10 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=20261127h"></script>
-<script src="cloud.js?v=20261127h"></script>
-<script src="content.js?v=20261127h"></script>
-<script src="script.js?v=20261127h"></script>
+<script src="config.js?v=20261127j"></script>
+<script src="cloud.js?v=20261127j"></script>
+<script src="content.js?v=20261127j"></script>
+<script src="script.js?v=20261127j"></script>
+<script src="admin.js?v=20261127j"></script>
 </body>
 </html>
