@@ -129,11 +129,11 @@ function renderEvents() {
     <article class="event reveal ${e.date < today ? "past" : ""}">
       <div class="event-date"><span class="d">${d.getDate()}</span><span class="m">${month}</span></div>
       <div>
-        <p class="meta">${e.time} · ${L(e.place)}</p>
+        <p class="meta">${[e.time, L(e.place)].filter(Boolean).join(" · ")}</p>
         <h3>${L(e.title)}</h3>
-        <p>${L(e.desc)}</p>
+        ${e.desc ? `<p>${L(e.desc)}</p>` : ""}
       </div>
-      <div class="pts">+${e.points}<small>${t("m_pts")}</small></div>
+      ${e.points ? `<div class="pts">+${e.points}<small>${t("m_pts")}</small></div>` : ""}
     </article>`;
   }).join("");
 }

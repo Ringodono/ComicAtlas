@@ -16,24 +16,27 @@ const CONTENT = {
     { name: "Erin Su Öz",      role: { en: "Vice President", tr: "Başkan Yardımcısı" } }
   ],
 
-  // `code` is what members type/scan once to earn `points`.
+  // Schedule shown on the site. Real event codes live only in Supabase (Table Editor > events).
+  // Optional: time ("16:00"), points (shown as "+10 pts"), desc.
   events: [
-    { date: "2026-12-05", time: "15:30", points: 10, code: "POW-1205",
-      title: { en: "Kickoff Party", tr: "Açılış Partisi" },
-      place: { en: "Room TBA", tr: "Oda TBA" },
-      desc: { en: "Meet the club, play anime trivia, win the first prizes.", tr: "Kulübü tanı, anime bilgi yarışmasına katıl, ilk ödülleri kazan." } },
-    { date: "2026-12-19", time: "15:30", points: 15, code: "ZAP-1219",
-      title: { en: "Manga Drawing Workshop", tr: "Manga Çizim Atölyesi" },
-      place: { en: "Art Room", tr: "Resim Atölyesi" },
-      desc: { en: "Learn faces, expressions and speech bubbles from scratch.", tr: "Yüzleri, ifadeleri ve konuşma balonlarını sıfırdan öğren." } },
-    { date: "2026-01-09", time: "16:00", points: 10, code: "BAM-0109",
-      title: { en: "Anime Watch Night", tr: "Anime İzleme Gecesi" },
-      place: { en: "Hall", tr: "Salon" },
-      desc: { en: "Members vote, we watch. Snacks included.", tr: "Üyeler oy verir, birlikte izleriz. Atıştırmalıklar bizden." } },
-    { date: "2026-01-23", time: "15:30", points: 20, code: "WOW-0123",
-      title: { en: "Manhwa vs Manga Debate", tr: "Manhwa mı Manga mı Tartışması" },
-      place: { en: "Room TBA", tr: "Oda TBA" },
-      desc: { en: "Pick a side and defend it. Friendly chaos guaranteed.", tr: "Bir taraf seç ve savun. Dostça kaos garanti." } }
+    { date: "2026-12-04",
+      title: { en: "How to Train Your Dragon Screening", tr: "Ejderhanı Nasıl Eğitirsin Gösterimi" },
+      place: { en: "Location TBA", tr: "Yer yakında" },
+      desc: { en: "Plus a How to Train Your Dragon style drawing workshop.", tr: "Ardından Ejderhanı Nasıl Eğitirsin tarzı çizim atölyesi." } },
+    { date: "2026-12-11",
+      title: { en: "Pokémon Movie Screening", tr: "Pokémon Film Gösterimi" },
+      place: { en: "Location TBA", tr: "Yer yakında" },
+      desc: { en: "Plus a Pokémon style drawing workshop.", tr: "Ardından Pokémon tarzı çizim atölyesi." } },
+    { date: "2026-12-12",
+      title: { en: "Drink, Read & Draw", tr: "İç, Oku & Çiz" },
+      place: { en: "Location TBA", tr: "Yer yakında" } },
+    { date: "2026-12-18",
+      title: { en: "The Nightmare Before Christmas Screening", tr: "Noel Gecesi Kabusu Gösterimi" },
+      place: { en: "Location TBA", tr: "Yer yakında" },
+      desc: { en: "Plus a Nightmare Before Christmas style drawing workshop.", tr: "Ardından Noel Gecesi Kabusu tarzı çizim atölyesi." } },
+    { date: "2026-12-25",
+      title: { en: "New Year's Party", tr: "Yılbaşı Partisi" },
+      place: { en: "Location TBA", tr: "Yer yakında" } }
   ],
 
   // type: anime | manga | manhwa | manhua | comic | book
