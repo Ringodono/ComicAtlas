@@ -208,11 +208,23 @@ const Admin = (() => {
   }
 
   /* ---------- Join applications ---------- */
+  const AREA = { socials: "Social media", design: "Design", events: "Events", sponsors: "Sponsors", photo: "Photos & video", writing: "Translation / writing", other: "Other" };
   async function showApps() {
-    const r = await Cloud.admin.applications();
-    if (!ok(r)) return;
+    const [st, r] = await Promise.all([Cloud.admin.staffApplications(), Cloud.admin.applications()]);
+    if (!ok(st) || !ok(r)) return;
     body().innerHTML = `
-      <h3>${r.data.length} applications</h3>
+      <h3>${st.data.length} staff applications</h3>
+      <div class="apps">${st.data.map(a => `
+        <div class="card app">
+          <div class="app-head"><b>${esc(a.name)}</b><small>${day(a.created_at)}</small></div>
+          <p><b>${esc(a.student_no)}</b> · <a href="mailto:${esc(a.email)}">${esc(a.email)}</a></p>
+          ${a.department ? `<p><b>Department:</b> ${esc(a.department)}</p>` : ""}
+          <p class="app-areas">${a.areas.map(x => `<span class="badge">${esc(x === "other" && a.other ? "Other: " + a.other : AREA[x] || x)}</span>`).join(" ")}</p>
+          <p class="why">${esc(a.help)}</p>
+          <button type="button" class="btn btn-sm" data-sdel="${a.id}">Delete</button>
+        </div>`).join("") || "<p>No staff applications yet.</p>"}
+      </div>
+      <h3>${r.data.length} member applications</h3>
       <div class="apps">${r.data.map(a => `
         <div class="card app">
           <div class="app-head"><b>${esc(a.name)}</b><small>${day(a.created_at)}</small></div>
@@ -222,6 +234,12 @@ const Admin = (() => {
           <button type="button" class="btn btn-sm" data-adel="${a.id}">Delete</button>
         </div>`).join("") || "<p>No applications yet.</p>"}
       </div>`;
+    $$("[data-sdel]", body()).forEach(b => {
+      b.onclick = async () => {
+        if (!confirm("Delete this staff application?")) return;
+        if (ok(await Cloud.admin.deleteStaffApplication(+b.dataset.sdel))) { await showApps(); msg("Staff application deleted."); }
+      };
+    });
     $$("[data-adel]", body()).forEach(b => {
       b.onclick = async () => {
         if (!confirm("Delete this application?")) return;

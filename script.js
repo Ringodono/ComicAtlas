@@ -31,6 +31,13 @@ const I18N = {
     m_err: "Something went wrong. Please try again.", f_ok_real: "Thanks {n}! We got your application.",
     join_title: "Join the Club", f_name: "Name", f_grade: "Grade", f_dept: "Department", f_email: "Email", f_fav: "Favorite series",
     f_why: "Why do you want to join?", f_send: "Send it!",
+    staff_title: "Join the Staff", staff_sub: "Want to help run the club? Tell us what you'd like to do.",
+    staff_areas: "What would you like to help with? (pick any)", staff_other: "What else can you do?",
+    staff_help: "How could you help the club?", staff_send: "Count me in!",
+    staff_err: "Please fill in your name, student number, email, at least one area and how you could help.",
+    staff_err_other: "Tell us what “Other” is.", staff_ok: "Thanks {n}! We'll get in touch about joining the staff.",
+    area_socials: "Social media", area_design: "Design", area_events: "Events", area_sponsors: "Sponsors",
+    area_photo: "Photos & video", area_writing: "Translation / writing", area_other: "Other",
     f_err: "Please add your name and a valid email.", f_ok: "Thanks {n}! (Demo: the form isn't connected yet.)",
     contact_title: "Contact",
     footer: "Made with love, ink and way too many dots.",
@@ -67,6 +74,13 @@ const I18N = {
     m_err: "Bir şeyler ters gitti. Lütfen tekrar dene.", f_ok_real: "Teşekkürler {n}! Başvurunu aldık.",
     join_title: "Kulübe Katıl", f_name: "Ad", f_grade: "Sınıf", f_dept: "Bölüm", f_email: "E-posta", f_fav: "Favori seri",
     f_why: "Neden katılmak istiyorsun?", f_send: "Gönder!",
+    staff_title: "Ekibe Katıl", staff_sub: "Kulübü yönetmeye yardım etmek ister misin? Ne yapmak istediğini anlat.",
+    staff_areas: "Hangi konularda yardım etmek istersin? (birden fazla seçebilirsin)", staff_other: "Başka ne yapabilirsin?",
+    staff_help: "Kulübe nasıl yardımcı olabilirsin?", staff_send: "Ben de varım!",
+    staff_err: "Lütfen adını, öğrenci numaranı, e-postanı, en az bir alanı ve nasıl yardım edebileceğini yaz.",
+    staff_err_other: "“Diğer” ne, onu da yaz.", staff_ok: "Teşekkürler {n}! Ekibe katılım için seninle iletişime geçeceğiz.",
+    area_socials: "Sosyal medya", area_design: "Tasarım", area_events: "Etkinlikler", area_sponsors: "Sponsorluk",
+    area_photo: "Fotoğraf & video", area_writing: "Çeviri / yazı", area_other: "Diğer",
     f_err: "Lütfen adını ve geçerli bir e-posta gir.", f_ok: "Teşekkürler {n}! (Demo: form henüz bağlı değil.)",
     contact_title: "İletişim",
     footer: "Sevgi, mürekkep ve fazlasıyla nokta ile yapıldı.",
@@ -350,6 +364,27 @@ $("#join-form").addEventListener("submit", async e => {
   msg.textContent = t(Cloud.enabled ? "f_ok_real" : "f_ok", { n: name });
   confetti(e.submitter ? e.submitter.getBoundingClientRect().left + 40 : innerWidth / 2, e.submitter ? e.submitter.getBoundingClientRect().top : innerHeight / 2, 30);
   e.target.reset();
+});
+
+/* ---------- Join the Staff form ---------- */
+$("#staff-form").addEventListener("change", e => {
+  if (e.target.value === "other") $("#s-other-row").hidden = !e.target.checked;
+});
+$("#staff-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("#staff-msg"), v = id => $(id).value.trim();
+  const num = v("#s-num").toLowerCase().replace(/@st\.atlas\.edu\.tr$/, "");
+  const areas = $$("#staff-form [name=area]:checked").map(c => c.value);
+  const f = { name: v("#s-name"), student_no: num, email: v("#s-email"), department: v("#s-dept") || null,
+              areas, other: areas.includes("other") ? v("#s-other") : null, help: v("#s-help") };
+  if (!f.name || !/^[0-9a-z]{4,20}$/.test(num) || !/^\S+@\S+\.\S+$/.test(f.email) || !areas.length || !f.help) { msg.textContent = t("staff_err"); return; }
+  if (areas.includes("other") && !f.other) { msg.textContent = t("staff_err_other"); return; }
+  const r = await Cloud.applyStaff(f);
+  if (!r.ok) { msg.textContent = t("m_err"); return; }
+  msg.textContent = t("staff_ok", { n: f.name });
+  confetti(e.submitter ? e.submitter.getBoundingClientRect().left + 40 : innerWidth / 2, e.submitter ? e.submitter.getBoundingClientRect().top : innerHeight / 2, 30);
+  e.target.reset();
+  $("#s-other-row").hidden = true;
 });
 
 /* ---------- Effects ---------- */

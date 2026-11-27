@@ -65,6 +65,10 @@ const Cloud = (() => {
       const { error } = await sb.from("join_requests").insert(f);
       return error ? fail(error) : { ok: true };
     },
+    async applyStaff(f) {
+      const { error } = await sb.from("staff_applications").insert(f);
+      return error ? fail(error) : { ok: true };
+    },
 
     /* ---------- Admin (the database refuses these for non-admins) ---------- */
     admin: {
@@ -81,7 +85,9 @@ const Cloud = (() => {
       savePrize: async (row, id) => done(id ? await sb.from("prizes").update(row).eq("id", id) : await sb.from("prizes").insert(row)),
       deletePrize: async id => done(await sb.from("prizes").delete().eq("id", id)),
       applications: async () => done(await sb.from("join_requests").select("*").order("created_at", { ascending: false })),
-      deleteApplication: async id => done(await sb.from("join_requests").delete().eq("id", id))
+      deleteApplication: async id => done(await sb.from("join_requests").delete().eq("id", id)),
+      staffApplications: async () => done(await sb.from("staff_applications").select("*").order("created_at", { ascending: false })),
+      deleteStaffApplication: async id => done(await sb.from("staff_applications").delete().eq("id", id))
     }
   };
 })();

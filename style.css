@@ -407,3 +407,19 @@ main { min-height: calc(100vh - 140px); overflow-x: clip; }
 .app-head { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; }
 .app .why { white-space: pre-wrap; border-left: 4px solid var(--yellow); padding-left: .6rem; }
 .app .btn-sm { justify-self: start; }
+
+/* ---------- Join the Staff: tick-box chips ---------- */
+.areas { border: 0; padding: 0; margin: 0; min-width: 0; }
+.areas legend { font: 1.05rem var(--display); letter-spacing: 1px; margin-bottom: .4rem; padding: 0; }
+.check-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.check-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.check-chip span {
+  display: inline-block; font: 1rem var(--display); letter-spacing: 1px; padding: .25rem .8rem; cursor: pointer;
+  background: #fff; border: 3px solid var(--ink); border-radius: 30px; transition: transform .12s, background .12s;
+}
+.check-chip span:hover { transform: rotate(-3deg) scale(1.06); }
+.check-chip input:checked + span { background: var(--blue); color: #fff; }
+.check-chip input:checked + span::before { content: "✓ "; }
+.check-chip input:focus-visible + span { box-shadow: 0 0 0 3px var(--pink); }
+.app-areas { display: flex; flex-wrap: wrap; gap: .3rem; }
+.app-areas .badge { margin: 0; }

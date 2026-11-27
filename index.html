@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet"></noscript>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,2 61,35 98,35 68,57 79,92 50,71 21,92 32,57 2,35 39,35' fill='%23ffd60a' stroke='%23111' stroke-width='6'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261127o">
+  <link rel="stylesheet" href="style.css?v=20261127p">
 </head>
 <body>
 
@@ -210,6 +210,34 @@
     </form>
   </section>
 
+  <!-- JOIN THE STAFF -->
+  <section id="staff" data-tab="join" class="section">
+    <h2 class="section-title reveal" data-i18n="staff_title">Join the Staff</h2>
+    <p class="section-sub reveal" data-i18n="staff_sub">Want to help run the club? Tell us what you'd like to do.</p>
+    <form id="staff-form" class="form reveal" novalidate>
+      <div class="field full"><label for="s-name" data-i18n="f_name">Name</label><input id="s-name" autocomplete="name"></div>
+      <div class="field"><label for="s-num" data-i18n="auth_num">Student number</label><input id="s-num" inputmode="numeric" autocapitalize="off" maxlength="40"></div>
+      <div class="field"><label for="s-dept" data-i18n="f_dept">Department</label><input id="s-dept"></div>
+      <div class="field full"><label for="s-email" data-i18n="f_email">Email</label><input id="s-email" type="email" autocomplete="email"></div>
+      <fieldset class="field full areas">
+        <legend data-i18n="staff_areas">What would you like to help with? (pick any)</legend>
+        <div class="check-chips">
+          <label class="check-chip"><input type="checkbox" name="area" value="socials"><span data-i18n="area_socials">socials</span></label>
+          <label class="check-chip"><input type="checkbox" name="area" value="design"><span data-i18n="area_design">design</span></label>
+          <label class="check-chip"><input type="checkbox" name="area" value="events"><span data-i18n="area_events">events</span></label>
+          <label class="check-chip"><input type="checkbox" name="area" value="sponsors"><span data-i18n="area_sponsors">sponsors</span></label>
+          <label class="check-chip"><input type="checkbox" name="area" value="photo"><span data-i18n="area_photo">photo</span></label>
+          <label class="check-chip"><input type="checkbox" name="area" value="writing"><span data-i18n="area_writing">writing</span></label>
+          <label class="check-chip"><input type="checkbox" name="area" value="other"><span data-i18n="area_other">other</span></label>
+        </div>
+      </fieldset>
+      <div class="field full" id="s-other-row" hidden><label for="s-other" data-i18n="staff_other">What else can you do?</label><input id="s-other" maxlength="200"></div>
+      <div class="field full"><label for="s-help" data-i18n="staff_help">How could you help the club?</label><textarea id="s-help" rows="3" maxlength="1000"></textarea></div>
+      <button type="submit" class="btn btn-blue" data-i18n="staff_send">Count me in!</button>
+      <p id="staff-msg" class="form-msg" role="status"></p>
+    </form>
+  </section>
+
   <!-- CONTACT -->
   <section id="contact" data-tab="join" class="section">
     <h2 class="section-title reveal" data-i18n="contact_title">Contact</h2>
@@ -241,10 +269,10 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=20261127o"></script>
-<script src="cloud.js?v=20261127o"></script>
-<script src="content.js?v=20261127o"></script>
-<script src="script.js?v=20261127o"></script>
-<script src="admin.js?v=20261127o"></script>
+<script src="config.js?v=20261127p"></script>
+<script src="cloud.js?v=20261127p"></script>
+<script src="content.js?v=20261127p"></script>
+<script src="script.js?v=20261127p"></script>
+<script src="admin.js?v=20261127p"></script>
 </body>
 </html>
