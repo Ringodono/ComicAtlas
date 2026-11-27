@@ -83,6 +83,14 @@ create policy "own redemptions"    on public.redemptions for select using (user_
 create policy "anyone can apply"   on public.join_requests for insert to anon, authenticated with check (true);
 -- events, claim_attempts: no policies = no client access. Points can only change via the functions below.
 
+-- Newer Supabase projects grant nothing by default; the policies above still filter rows.
+grant select         on public.prizes        to anon, authenticated;
+grant select, update on public.profiles      to authenticated;
+grant select         on public.claims        to authenticated;
+grant select         on public.redemptions   to authenticated;
+grant insert         on public.join_requests to anon, authenticated;
+grant usage on sequence public.join_requests_id_seq to anon, authenticated;
+
 -- ---------- Create a profile when someone signs up ----------
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
@@ -95,6 +103,20 @@ end $$;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
+
+-- ---------- School emails only ----------
+create or replace function public.school_email_only() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.email is null or lower(new.email) !~ '^[^@[:space:]]+@st\.atlas\.edu\.tr$' then
+    raise exception 'Only @st.atlas.edu.tr emails can sign up';
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists school_email_only on auth.users;
+create trigger school_email_only before insert or update of email on auth.users
+  for each row execute function public.school_email_only();
 
 -- ---------- Points ----------
 create or replace function public.my_points() returns int

@@ -25,6 +25,10 @@ const I18N = {
     m_got: "+{n} points! Nice!", m_redeemed: "Redeemed: {p}!", m_more: "{n} more points", m_redeem: "Redeem", m_ready: "You can get this!",
     m_pts: "pts", m_points: "POINTS",
     auth_login: "Log in", auth_signup: "Sign up", auth_name: "Display name", auth_pass: "Password (8+ characters)",
+    auth_email: "Student number or school email", auth_email_ph: "e.g. 2023001234",
+    auth_school_only: "Only school emails (@{d}) can join.", auth_forgot: "Forgot password?", auth_back: "Back to log in",
+    auth_send_reset: "Send reset link", auth_reset_sent: "If that account exists, a reset link is on its way to your school email.",
+    auth_new_pass: "New password (8+ characters)", auth_save_pass: "Save password", auth_pass_saved: "Password updated! You're logged in.",
     auth_logout: "Log out", auth_cta: "Log in to claim points", auth_hi: "Hi, {n}!", auth_fill: "Fill in every field (password 8+ characters).",
     auth_confirm: "Almost there! Check your email to confirm your account, then log in.",
     m_login: "Log in first to claim points!", m_throttle: "Too many wrong codes. Try again in a few minutes.",
@@ -61,6 +65,10 @@ const I18N = {
     m_got: "+{n} puan! Harika!", m_redeemed: "Alındı: {p}!", m_more: "{n} puan daha", m_redeem: "Al", m_ready: "Bunu alabilirsin!",
     m_pts: "puan", m_points: "PUAN",
     auth_login: "Giriş yap", auth_signup: "Kayıt ol", auth_name: "Görünen ad", auth_pass: "Şifre (en az 8 karakter)",
+    auth_email: "Öğrenci numarası veya okul e-postası", auth_email_ph: "örn. 2023001234",
+    auth_school_only: "Yalnızca okul e-postaları (@{d}) katılabilir.", auth_forgot: "Şifremi unuttum", auth_back: "Girişe dön",
+    auth_send_reset: "Sıfırlama bağlantısı gönder", auth_reset_sent: "Böyle bir hesap varsa, sıfırlama bağlantısı okul e-postana gönderildi.",
+    auth_new_pass: "Yeni şifre (en az 8 karakter)", auth_save_pass: "Şifreyi kaydet", auth_pass_saved: "Şifre güncellendi! Giriş yaptın.",
     auth_logout: "Çıkış yap", auth_cta: "Puan almak için giriş yap", auth_hi: "Selam, {n}!", auth_fill: "Tüm alanları doldur (şifre en az 8 karakter).",
     auth_confirm: "Neredeyse bitti! Hesabını onaylamak için e-postanı kontrol et, sonra giriş yap.",
     m_login: "Puan almak için önce giriş yap!", m_throttle: "Çok fazla yanlış kod. Birkaç dakika sonra tekrar dene.",
@@ -90,7 +98,8 @@ let activeFilter = "all";
 let wallet = store.get("wallet", { name: "", claimed: [], redeemed: [] });   // demo mode only
 let acct = null;          // cloud mode: { name, points } when logged in
 let cloudPrizes = [];
-let authMode = "in";
+let authMode = "in";      // "in" | "up" | "forgot"
+let recovering = false;   // came back from a password-reset email
 
 const t = (k, vars = {}) => (I18N[lang][k] ?? I18N.en[k] ?? k).replace(/\{(\w+)\}/g, (_, v) => vars[v]);
 const L = obj => obj[lang] ?? obj.en;
@@ -284,15 +293,20 @@ function updateWalletUI() {
   $("#acct-btn").hidden = !cloud;
   $("#acct-btn").textContent = acct ? "👤 " + acct.name : t("auth_login");
   $("#login-cta").hidden = !cloud || !!acct;
-  $("#auth-box").hidden = !cloud || !!acct;
-  $("#user-box").hidden = !acct;
+  $("#auth-box").hidden = !cloud || !!acct || recovering;
+  $("#newpass-form").hidden = !recovering;
+  $("#user-box").hidden = !acct || recovering;
   $("#claim-box").hidden = cloud && !acct;
   if (acct) $("#u-hi").textContent = t("auth_hi", { n: acct.name });
-  const up = authMode === "up";
-  $("#tab-in").classList.toggle("on", !up); $("#tab-up").classList.toggle("on", up);
+  const up = authMode === "up", forgot = authMode === "forgot";
+  $("#tab-in").classList.toggle("on", authMode === "in"); $("#tab-up").classList.toggle("on", up);
   $("#a-name-row").hidden = !up;
-  $("#auth-submit").dataset.i18n = up ? "auth_signup" : "auth_login";
-  $("#auth-submit").textContent = t(up ? "auth_signup" : "auth_login");
+  $("#a-pass-row").hidden = forgot;
+  const btn = up ? "auth_signup" : forgot ? "auth_send_reset" : "auth_login";
+  $("#auth-submit").dataset.i18n = btn;
+  $("#auth-submit").textContent = t(btn);
+  $("#forgot-btn").dataset.i18n = forgot ? "auth_back" : "auth_forgot";
+  $("#forgot-btn").textContent = t(forgot ? "auth_back" : "auth_forgot");
   $("#a-pass").autocomplete = up ? "new-password" : "current-password";
 }
 async function refreshAccount() {
@@ -310,18 +324,47 @@ if (Cloud.enabled) {
   document.addEventListener("click", e => { if (!pop.hidden && !e.target.closest("#auth-pop, #acct-btn, #login-cta")) closePop(); });
   $("#tab-in").addEventListener("click", () => { authMode = "in"; $("#auth-msg").textContent = ""; updateWalletUI(); });
   $("#tab-up").addEventListener("click", () => { authMode = "up"; $("#auth-msg").textContent = ""; updateWalletUI(); });
+  $("#forgot-btn").addEventListener("click", () => { authMode = authMode === "forgot" ? "in" : "forgot"; $("#auth-msg").textContent = ""; updateWalletUI(); });
+  // Accept a bare student number or a full school email
+  const domain = BACKEND.emailDomain;
+  const schoolEmail = v => {
+    v = v.trim().toLowerCase();
+    if (v && !v.includes("@")) v += "@" + domain;
+    return v.endsWith("@" + domain) && /^[^@\s]+@[^@\s]+$/.test(v) ? v : null;
+  };
   $("#auth-form").addEventListener("submit", async e => {
     e.preventDefault();
     const msg = $("#auth-msg");
-    const email = $("#a-email").value.trim(), pass = $("#a-pass").value, name = $("#a-name").value.trim();
-    if (!/^\S+@\S+\.\S+$/.test(email) || pass.length < 8 || (authMode === "up" && !name)) { msg.textContent = t("auth_fill"); return; }
+    const raw = $("#a-email").value, pass = $("#a-pass").value, name = $("#a-name").value.trim();
+    const email = schoolEmail(raw);
+    if (raw.trim() && !email) { msg.textContent = t("auth_school_only", { d: domain }); return; }
+    if (authMode === "forgot") {
+      if (!email) { msg.textContent = t("auth_fill"); return; }
+      const r = await Cloud.sendReset(email);
+      msg.textContent = r.ok ? t("auth_reset_sent") : r.message;
+      return;
+    }
+    if (!email || pass.length < 8 || (authMode === "up" && !name)) { msg.textContent = t("auth_fill"); return; }
     const r = authMode === "up" ? await Cloud.signUp(email, pass, name) : await Cloud.signIn(email, pass);
     if (!r.ok) { msg.textContent = r.message; return; }
     msg.textContent = r.needsConfirm ? t("auth_confirm") : "";
     if (!r.needsConfirm) { $("#auth-form").reset(); authMode = "in"; closePop(); }
   });
   $("#logout-btn").addEventListener("click", () => { Cloud.signOut(); closePop(); });
-  Cloud.onAuth(() => setTimeout(refreshAccount));   // fires on login, logout, and page load with a saved session
+  $("#newpass-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = $("#auth-msg"), pass = $("#np-pass").value;
+    if (pass.length < 8) { msg.textContent = t("auth_fill"); return; }
+    const r = await Cloud.setPassword(pass);
+    if (!r.ok) { msg.textContent = r.message; return; }
+    recovering = false; e.target.reset();
+    msg.textContent = t("auth_pass_saved");
+    updateWalletUI();
+  });
+  Cloud.onAuth((session, ev) => {   // fires on login, logout, and page load with a saved session
+    if (ev === "PASSWORD_RECOVERY") { recovering = true; openPop(); }
+    setTimeout(refreshAccount);
+  });
   Cloud.prizes().then(p => { cloudPrizes = p; renderPrizes(); observeReveals(); bindTilt(); });
 }
 

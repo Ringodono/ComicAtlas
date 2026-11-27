@@ -5,6 +5,7 @@
   row-level-security rules in supabase.sql allow.
 */
 const BACKEND = {
-  url: "",      // e.g. "https://abcdxyz.supabase.co"
-  anonKey: ""   // Project Settings > API > "anon public" key
+  url: "https://jeyvewhjyzyvbntoibua.supabase.co",
+  anonKey: "sb_publishable_DP7Zk4HFFLz8BvF_PaFE1w_gBqufa0r",  // publishable key, safe to publish
+  emailDomain: "st.atlas.edu.tr"   // only these emails can sign up (also enforced in supabase.sql)
 };

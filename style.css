@@ -292,7 +292,9 @@ footer .credits { font: 400 .75rem var(--body); letter-spacing: 0; color: #fff; 
 #wallet-points.bump { animation: slam .5s cubic-bezier(.2,1.6,.4,1); }
 .wallet-right small { font-size: .75rem; opacity: .75; }
 .auth-tabs { display: flex; gap: .5rem; margin-bottom: .4rem; }
-#auth-form .btn { margin-top: .9rem; }
+#auth-form .btn, #newpass-form .btn { margin-top: .9rem; }
+.auth-links { margin-top: .6rem; }
+.auth-links .linklike { margin-left: 0; }
 #auth-pop { position: fixed; top: 4.6rem; right: 1rem; z-index: 60; width: min(340px, calc(100vw - 2rem)); background: var(--blue); color: #fff; border: var(--border); box-shadow: var(--shadow); padding: 1.2rem; animation: slam .35s cubic-bezier(.2,1.6,.4,1); }
 #auth-pop label { display: block; font: 1.1rem var(--display); letter-spacing: 1px; margin: .6rem 0 .2rem; }
 .pop-x { position: absolute; top: .4rem; right: .6rem; background: none; border: 0; color: inherit; font-size: 1.1rem; cursor: pointer; }

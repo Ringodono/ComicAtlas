@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet"></noscript>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,2 61,35 98,35 68,57 79,92 50,71 21,92 32,57 2,35 39,35' fill='%23ffd60a' stroke='%23111' stroke-width='6'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261127b">
+  <link rel="stylesheet" href="style.css?v=20261127c">
 </head>
 <body>
 
@@ -65,11 +65,16 @@
       </div>
       <form id="auth-form" novalidate>
         <div id="a-name-row"><label for="a-name" data-i18n="auth_name">Display name</label><input id="a-name" maxlength="30" autocomplete="nickname"></div>
-        <label for="a-email" data-i18n="f_email">Email</label><input id="a-email" type="email" autocomplete="email">
-        <label for="a-pass" data-i18n="auth_pass">Password</label><input id="a-pass" type="password" minlength="8" autocomplete="current-password">
+        <label for="a-email" data-i18n="auth_email">Student number or school email</label><input id="a-email" type="text" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" data-i18n-ph="auth_email_ph" placeholder="e.g. 2023001234">
+        <div id="a-pass-row"><label for="a-pass" data-i18n="auth_pass">Password</label><input id="a-pass" type="password" minlength="8" autocomplete="current-password"></div>
         <button type="submit" id="auth-submit" class="btn btn-yellow" data-i18n="auth_login">Log in</button>
+        <p class="auth-links"><button type="button" id="forgot-btn" class="linklike" data-i18n="auth_forgot">Forgot password?</button></p>
       </form>
     </div>
+    <form id="newpass-form" novalidate hidden>
+      <label for="np-pass" data-i18n="auth_new_pass">New password</label><input id="np-pass" type="password" minlength="8" autocomplete="new-password">
+      <button type="submit" class="btn btn-yellow" data-i18n="auth_save_pass">Save password</button>
+    </form>
     <p id="user-box" class="user-box" hidden><span id="u-hi"></span> <button type="button" id="logout-btn" class="linklike" data-i18n="auth_logout">Log out</button></p>
   <p id="auth-msg" class="wallet-msg" role="status"></p>
 </div>
@@ -223,9 +228,9 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=20261127b"></script>
-<script src="cloud.js?v=20261127b"></script>
-<script src="content.js?v=20261127b"></script>
-<script src="script.js?v=20261127b"></script>
+<script src="config.js?v=20261127c"></script>
+<script src="cloud.js?v=20261127c"></script>
+<script src="content.js?v=20261127c"></script>
+<script src="script.js?v=20261127c"></script>
 </body>
 </html>
