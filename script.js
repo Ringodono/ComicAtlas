@@ -102,8 +102,9 @@ function applyLang() {
   $("#lang-btn").textContent = lang === "en" ? "TR" : "EN";
   $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   $$("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
-  $("#c-email").textContent = CONTENT.contact.email;
-  $("#c-insta").textContent = CONTENT.contact.instagram;
+  const { email, instagram } = CONTENT.contact;
+  $("#c-email").innerHTML = `<a href="mailto:${email}">${email}</a>`;
+  $("#c-insta").innerHTML = `<a href="https://instagram.com/${instagram.replace(/^@/, "")}" target="_blank" rel="noopener">${instagram}</a>`;
   renderAll();
   updateWalletUI();
 }

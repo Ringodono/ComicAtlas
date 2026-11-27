@@ -5,18 +5,15 @@
 */
 const CONTENT = {
   contact: {
-    email: "club@example.com",
-    instagram: "@yourclub"
+    email: "kulup.cizgiroman@atlas.edu.tr",
+    instagram: "@atlascizgiromanveanimasyon"
   },
 
   // Colors cycle: yellow, pink, blue, red, green, purple
   members: [
-    { name: "Member One",   role: { en: "President",      tr: "Başkan" } },
-    { name: "Member Two",   role: { en: "Vice President", tr: "Başkan Yardımcısı" } },
-    { name: "Member Three", role: { en: "Art Lead",       tr: "Çizim Sorumlusu" } },
-    { name: "Member Four",  role: { en: "Events",         tr: "Etkinlik" } },
-    { name: "Member Five",  role: { en: "Social Media",   tr: "Sosyal Medya" } },
-    { name: "Member Six",   role: { en: "Reading Club",   tr: "Okuma Kulübü" } }
+    { name: "Precious Aghedo", role: { en: "President",      tr: "Başkan" } },
+    { name: "Nehir Kekeç",     role: { en: "Vice President", tr: "Başkan Yardımcısı" } },
+    { name: "Erin Su Öz",      role: { en: "Vice President", tr: "Başkan Yardımcısı" } }
   ],
 
   // `code` is what members type/scan once to earn `points`.

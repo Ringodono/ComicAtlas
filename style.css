@@ -346,3 +346,4 @@ footer span { color: #fff; font-family: var(--body); font-size: .9rem; letter-sp
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+#c-email a, #c-insta a { color: inherit; font-weight: 700; word-break: break-all; }
