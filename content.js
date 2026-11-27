@@ -11,15 +11,15 @@ const CONTENT = {
 
   // Colors cycle: yellow, pink, blue, red, green, purple
   members: [
-    { name: "Precious", role: { en: "President",      tr: "Başkan" } },
-    { name: "Nehir",    role: { en: "Vice President", tr: "Başkan Yardımcısı" } },
-    { name: "Erin",     role: { en: "Vice President", tr: "Başkan Yardımcısı" } },
-    { name: "Abdulla",  role: { en: "Staff", tr: "Ekip" } },
-    { name: "Ahmet",    role: { en: "Staff", tr: "Ekip" } },
-    { name: "Ali",      role: { en: "Staff", tr: "Ekip" } },
-    { name: "Elif",     role: { en: "Staff", tr: "Ekip" } },
-    { name: "Mahboubeh",role: { en: "Staff", tr: "Ekip" } },
-    { name: "Jubran",   role: { en: "Staff", tr: "Ekip" } }
+    { name: "Precious",  role: { en: "President",             tr: "Başkan" } },
+    { name: "Nehir",     role: { en: "Vice President",        tr: "Başkan Yardımcısı" } },
+    { name: "Erin",      role: { en: "Vice President / Tech", tr: "Başkan Yardımcısı / Teknik" } },
+    { name: "Elif",      role: { en: "Treasurer",             tr: "Sayman" } },
+    { name: "Jubran",    role: { en: "Secretary",             tr: "Sekreter" } },
+    { name: "Abdulla",   role: { en: "Sponsors / Socials",    tr: "Sponsorluk / Sosyal Medya" } },
+    { name: "Ahmet",     role: { en: "Socials / Design",      tr: "Sosyal Medya / Tasarım" } },
+    { name: "Mahboubeh", role: { en: "Socials",               tr: "Sosyal Medya" } },
+    { name: "Ali",       role: { en: "Socials",               tr: "Sosyal Medya" } }
   ],
 
   // Backup schedule, only shown if the database cannot be reached. The real one is edited in the Admin tab.
