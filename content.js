@@ -11,9 +11,15 @@ const CONTENT = {
 
   // Colors cycle: yellow, pink, blue, red, green, purple
   members: [
-    { name: "Precious Aghedo", role: { en: "President",      tr: "Başkan" } },
-    { name: "Nehir Kekeç",     role: { en: "Vice President", tr: "Başkan Yardımcısı" } },
-    { name: "Erin Su Öz",      role: { en: "Vice President", tr: "Başkan Yardımcısı" } }
+    { name: "Precious", role: { en: "President",      tr: "Başkan" } },
+    { name: "Nehir",    role: { en: "Vice President", tr: "Başkan Yardımcısı" } },
+    { name: "Erin",     role: { en: "Vice President", tr: "Başkan Yardımcısı" } },
+    { name: "Abdulla",  role: { en: "Staff", tr: "Ekip" } },
+    { name: "Ahmet",    role: { en: "Staff", tr: "Ekip" } },
+    { name: "Ali",      role: { en: "Staff", tr: "Ekip" } },
+    { name: "Elif",     role: { en: "Staff", tr: "Ekip" } },
+    { name: "Mahboubeh",role: { en: "Staff", tr: "Ekip" } },
+    { name: "Jubran",   role: { en: "Staff", tr: "Ekip" } }
   ],
 
   // Schedule shown on the site. Real event codes live only in Supabase (Table Editor > events).
