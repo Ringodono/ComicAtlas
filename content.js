@@ -63,10 +63,10 @@ const CONTENT = {
   // Gallery: items without `img` show a placeholder. Optional: ar (e.g. "3/4") and pos (object-position).
   // To use a real image, add  img: "images/art1.jpg"
   gallery: [
-    { title: { en: "Anime Quiz winners", tr: "Anime Quiz kazananları" },     by: "Kahoot night",    color: "yellow", img: "images/events/kahoot-winners.jpg", ar: "3/4", pos: "50% 30%" },
-    { title: { en: "Kahoot: One Piece round", tr: "Kahoot: One Piece turu" }, by: "Kahoot night",    color: "blue",   img: "images/events/kahoot-playing.jpg" },
-    { title: { en: "Vampire & Villager", tr: "Vampir & Köylü" },              by: "Game night",      color: "red",    img: "images/events/vampire-villager-1.jpg" },
-    { title: { en: "Night phase", tr: "Gece evresi" },                        by: "Game night",      color: "purple", img: "images/events/vampire-villager-2.jpg", ar: "3/4" },
+    { title: { en: "Anime Quiz winners", tr: "Anime Quiz kazananları" },     by: "Anime Kahoot",    color: "yellow", img: "images/events/kahoot-winners.jpg", ar: "3/4", pos: "50% 30%" },
+    { title: { en: "During the Kahoot", tr: "Kahoot sırasında" },           by: "Anime Kahoot",    color: "blue",   img: "images/events/kahoot-playing.jpg" },
+    { title: { en: "Vampire & Villager", tr: "Vampir & Köylü" },              by: "Game day",      color: "red",    img: "images/events/vampire-villager-1.jpg" },
+    { title: { en: "Night phase", tr: "Gece evresi" },                        by: "Game day",      color: "purple", img: "images/events/vampire-villager-2.jpg", ar: "3/4" },
     { title: { en: "Send us your art!", tr: "Çizimini bize gönder!" }, by: "Member", color: "pink" },
     { title: { en: "Club mascot (incoming)", tr: "Kulüp maskotu (yolda)" }, by: "Member", color: "green" }
   ],
