@@ -7,5 +7,5 @@
 const BACKEND = {
   url: "https://jeyvewhjyzyvbntoibua.supabase.co",
   anonKey: "sb_publishable_DP7Zk4HFFLz8BvF_PaFE1w_gBqufa0r",  // publishable key, safe to publish
-  emailDomain: "st.atlas.edu.tr"   // only these emails can sign up (also enforced in supabase.sql)
+  emailDomain: "st.atlas.edu.tr"   // accounts are stored as <student number>@this (no emails are sent)
 };

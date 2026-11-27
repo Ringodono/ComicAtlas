@@ -2,16 +2,15 @@
 const Cloud = (() => {
   const enabled = !!(BACKEND.url && BACKEND.anonKey && window.supabase);
   const sb = enabled ? window.supabase.createClient(BACKEND.url, BACKEND.anonKey) : null;
-  const home = location.origin + location.pathname;   // where email links send people back to
-  const fail = e => ({ ok: false, reason: "error", message: e?.message || "Something went wrong" });
+  const fail = e => ({ ok: false, reason: e?.code || "error", message: e?.message || "Something went wrong" });
 
   return {
     enabled,
-    onAuth: cb => sb.auth.onAuthStateChange((ev, session) => cb(session, ev)),
+    onAuth: cb => sb.auth.onAuthStateChange((_ev, session) => cb(session)),
     async session() { return (await sb.auth.getSession()).data.session; },
 
     async signUp(email, password, name) {
-      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { display_name: name }, emailRedirectTo: home } });
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { display_name: name } } });
       return error ? fail(error) : { ok: true, needsConfirm: !data.session };
     },
     async signIn(email, password) {
@@ -19,10 +18,6 @@ const Cloud = (() => {
       return error ? fail(error) : { ok: true };
     },
     signOut: () => sb.auth.signOut(),
-    async sendReset(email) {
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: home });
-      return error ? fail(error) : { ok: true };
-    },
     async setPassword(password) {
       const { error } = await sb.auth.updateUser({ password });
       return error ? fail(error) : { ok: true };

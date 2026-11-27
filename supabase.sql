@@ -118,6 +118,21 @@ drop trigger if exists school_email_only on auth.users;
 create trigger school_email_only before insert or update of email on auth.users
   for each row execute function public.school_email_only();
 
+-- ---------- Officer password reset ----------
+-- Run in the SQL Editor:  select public.admin_set_password('2023001234', 'temporary-pass');
+-- Then tell the member to log in and use "Change password".
+create or replace function public.admin_set_password(p_student text, p_password text) returns text
+language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if char_length(p_password) < 8 then return 'password must be 8+ characters'; end if;
+  update auth.users
+     set encrypted_password = extensions.crypt(p_password, extensions.gen_salt('bf')), updated_at = now()
+   where email = lower(trim(p_student)) || '@st.atlas.edu.tr';
+  if not found then return 'no account for that student number'; end if;
+  return 'ok';
+end $$;
+revoke all on function public.admin_set_password(text, text) from public, anon, authenticated;
+
 -- ---------- Points ----------
 create or replace function public.my_points() returns int
 language sql stable security invoker set search_path = public as $$
