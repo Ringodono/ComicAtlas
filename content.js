@@ -57,6 +57,8 @@ const CONTENT = {
     { title: "My Hero Academia", type: "manga",  color: "red",    note: { en: "Heroes, quirks and a kid born without powers.", tr: "Kahramanlar, süper güçler ve güçsüz doğan bir çocuk." } },
     { title: "Omniscient Reader's Viewpoint", type: "manhwa", color: "purple", note: { en: "The only reader of a web novel watches it come true.", tr: "Bir web romanının tek okuru, hikâyenin gerçeğe dönüşünü izler." } },
     { title: "Link Click",       type: "donghua", color: "blue",  note: { en: "Two friends jump into photos to change the past.", tr: "İki arkadaş geçmişi değiştirmek için fotoğrafların içine girer." } },
+    { title: "Wind Breaker",     type: "manhwa", color: "green",  note: { en: "Street cycling crews, speed and loyalty.", tr: "Sokak bisiklet ekipleri, hız ve sadakat." } },
+    { title: "The Esper's Game", type: "manhwa", color: "pink",   note: { en: "A manhwa pick from the crew.", tr: "Ekipten bir manhwa önerisi." } },
     { title: "The Hobbit",       type: "book",   color: "yellow", note: { en: "Where a lot of fantasy fans start.", tr: "Birçok fantezi hayranının başlangıcı." } }
   ],
 
