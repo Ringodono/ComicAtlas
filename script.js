@@ -37,7 +37,7 @@ const I18N = {
     f_err: "Please add your name and a valid email.", f_ok: "Thanks {n}! (Demo: the form isn't connected yet.)",
     contact_title: "Contact",
     footer: "Made with love, ink and way too many dots.",
-    types: { anime: "Anime", manga: "Manga", manhwa: "Manhwa", manhua: "Manhua", comic: "Comic", book: "Book" }
+    types: { anime: "Anime", manga: "Manga", manhwa: "Manhwa", manhua: "Manhua", donghua: "Donghua", comic: "Comic", book: "Book" }
   },
   tr: {
     nav_about: "Hakkımızda", nav_members: "Üyeler", nav_events: "Etkinlikler", nav_gallery: "Galeri",
@@ -76,7 +76,7 @@ const I18N = {
     f_err: "Lütfen adını ve geçerli bir e-posta gir.", f_ok: "Teşekkürler {n}! (Demo: form henüz bağlı değil.)",
     contact_title: "İletişim",
     footer: "Sevgi, mürekkep ve fazlasıyla nokta ile yapıldı.",
-    types: { anime: "Anime", manga: "Manga", manhwa: "Manhwa", manhua: "Manhua", comic: "Çizgi Roman", book: "Kitap" }
+    types: { anime: "Anime", manga: "Manga", manhwa: "Manhwa", manhua: "Manhua", donghua: "Donghua", comic: "Çizgi Roman", book: "Kitap" }
   }
 };
 

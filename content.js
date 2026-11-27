@@ -45,7 +45,7 @@ const CONTENT = {
       place: { en: "Location TBA", tr: "Yer yakında" } }
   ],
 
-  // type: anime | manga | manhwa | manhua | comic | book
+  // type: anime | manga | manhwa | manhua | donghua | comic | book
   reading: [
     { title: "One Piece",        type: "manga",  color: "yellow", note: { en: "Adventure, friendship, a very long journey.", tr: "Macera, dostluk ve çok uzun bir yolculuk." } },
     { title: "Solo Leveling",    type: "manhwa", color: "blue",   note: { en: "Power-up fantasy with stunning art.", tr: "Muhteşem çizimli güçlenme fantezisi." } },
@@ -54,6 +54,9 @@ const CONTENT = {
     { title: "Mo Dao Zu Shi",    type: "manhua", color: "purple", note: { en: "Mystery, cultivation and rivals.", tr: "Gizem, kültivasyon ve rakipler." } },
     { title: "Spider-Man: Blue", type: "comic",  color: "red",    note: { en: "A classic comic with heart.", tr: "Kalbi olan bir klasik çizgi roman." } },
     { title: "Spy x Family",     type: "manga",  color: "green",  note: { en: "Comedy, spies and a very good dog.", tr: "Komedi, casuslar ve çok iyi bir köpek." } },
+    { title: "My Hero Academia", type: "manga",  color: "red",    note: { en: "Heroes, quirks and a kid born without powers.", tr: "Kahramanlar, süper güçler ve güçsüz doğan bir çocuk." } },
+    { title: "Omniscient Reader's Viewpoint", type: "manhwa", color: "purple", note: { en: "The only reader of a web novel watches it come true.", tr: "Bir web romanının tek okuru, hikâyenin gerçeğe dönüşünü izler." } },
+    { title: "Link Click",       type: "donghua", color: "blue",  note: { en: "Two friends jump into photos to change the past.", tr: "İki arkadaş geçmişi değiştirmek için fotoğrafların içine girer." } },
     { title: "The Hobbit",       type: "book",   color: "yellow", note: { en: "Where a lot of fantasy fans start.", tr: "Birçok fantezi hayranının başlangıcı." } }
   ],
 
